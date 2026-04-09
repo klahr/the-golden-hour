@@ -22,7 +22,7 @@ export function getRemainingMs(): number {
 
 export function getBatteryPercent(): number {
   const elapsed = getElapsedMs();
-  return Math.max(0, Math.round(100 - (elapsed / TOTAL_DURATION_MS) * 100));
+  return Math.max(0, Math.round(30 - (elapsed / TOTAL_DURATION_MS) * 30));
 }
 
 
@@ -48,6 +48,47 @@ export function formatDate(): string {
     day: 'numeric',
     month: 'long',
   });
+}
+
+export function getMessageTimestamp(offsetMinutes: number): number {
+  const state = getState();
+  if (!state.startedAt) return Date.now();
+  return state.startedAt + offsetMinutes * 60 * 1000;
+}
+
+export function formatMessageTimestamp(offsetMinutes: number): string {
+  const ts = getMessageTimestamp(offsetMinutes);
+  return new Date(ts).toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+}
+
+export function formatMessageDate(offsetMinutes: number): string {
+  const ts = getMessageTimestamp(offsetMinutes);
+  const date = new Date(ts);
+  const gameNow = getGameTime();
+
+  if (date.toDateString() === gameNow.toDateString()) return 'Idag';
+
+  const yesterday = new Date(gameNow);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (date.toDateString() === yesterday.toDateString()) return 'Igår';
+
+  return date.toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
+export function formatListTimestamp(offsetMinutes: number): string {
+  const ts = getMessageTimestamp(offsetMinutes);
+  const date = new Date(ts);
+  const gameNow = getGameTime();
+
+  if (date.toDateString() === gameNow.toDateString()) {
+    return date.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  const yesterday = new Date(gameNow);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (date.toDateString() === yesterday.toDateString()) return 'Igår';
+
+  return date.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' });
 }
 
 export const TOTAL_DURATION = TOTAL_DURATION_MS;

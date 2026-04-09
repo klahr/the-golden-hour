@@ -2,6 +2,7 @@
   import { getState, markMessageRead } from '../../../lib/state/game-state.svelte';
   import { getConversationMessages, timelineEvents } from '../../../lib/data/messages';
   import { getContact } from '../../../lib/data/contacts';
+  import { formatMessageDate, getMessageTimestamp } from '../../../lib/engine/clock.svelte';
   import MessageBubble from './MessageBubble.svelte';
   import GlitchKeyboard from './GlitchKeyboard.svelte';
 
@@ -78,7 +79,12 @@
   </div>
 
   <div class="messages-area">
-    {#each messages as msg}
+    {#each messages as msg, i}
+      {#if i === 0 || new Date(getMessageTimestamp(msg.offsetMinutes)).toDateString() !== new Date(getMessageTimestamp(messages[i - 1].offsetMinutes)).toDateString()}
+        <div class="date-separator">
+          <span>{formatMessageDate(msg.offsetMinutes)}</span>
+        </div>
+      {/if}
       <MessageBubble message={msg} />
     {/each}
     <div bind:this={messagesEnd}></div>
@@ -160,6 +166,20 @@
     flex-direction: column;
     gap: 4px;
     background: #fff;
+  }
+
+  .date-separator {
+    text-align: center;
+    padding: 8px 0 4px;
+  }
+
+  .date-separator span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(118, 118, 128, 0.08);
+    padding: 3px 10px;
+    border-radius: 10px;
   }
 
   .send-error {

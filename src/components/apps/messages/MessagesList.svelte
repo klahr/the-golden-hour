@@ -2,6 +2,7 @@
   import { getState, navigateTo, markConversationRead } from '../../../lib/state/game-state.svelte';
   import { getConversationPreviews } from '../../../lib/data/messages';
   import { getContact } from '../../../lib/data/contacts';
+  import { formatListTimestamp } from '../../../lib/engine/clock.svelte';
 
   const state = getState();
 
@@ -49,7 +50,10 @@
           <div class="content">
             <div class="top-row">
               <span class="name">{contact.name}</span>
-              <span class="chevron">&#8250;</span>
+              <span class="time-chevron">
+                <span class="time">{formatListTimestamp(preview.lastMessage.offsetMinutes)}</span>
+                <span class="chevron">&#8250;</span>
+              </span>
             </div>
             <p class="preview-text">
               {preview.lastMessage.type === 'missed-call' ? '\ud83d\udcde ' : ''}
@@ -180,6 +184,19 @@
 
   .unread .name {
     font-weight: 600;
+  }
+
+  .time-chevron {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .time {
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 400;
   }
 
   .chevron {

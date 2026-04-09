@@ -10,7 +10,7 @@
   <div class="patient-card">
     <div class="patient-top">
       <div class="patient-avatar">
-        <img src="/photos/erik.jpg" alt="Erik" />
+        <img src="/photos/vincent.jpg" alt="Vincent" />
       </div>
       <div class="patient-info">
         <h2>{patientInfo.name}</h2>

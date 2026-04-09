@@ -7,8 +7,8 @@
 
   <div class="battery-icon">
     <svg viewBox="0 0 60 32" fill="none">
-      <rect x="2" y="4" width="48" height="24" rx="3" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
-      <rect x="50" y="10" width="6" height="12" rx="2" fill="rgba(255,255,255,0.06)"/>
+      <rect x="2" y="4" width="48" height="24" rx="3" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+      <rect x="50" y="10" width="6" height="12" rx="2" fill="rgba(255,255,255,0.2)"/>
     </svg>
   </div>
 </div>

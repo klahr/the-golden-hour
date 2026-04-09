@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getState, navigateTo, startPowerOff } from '../../lib/state/game-state.svelte';
+  import { getState, navigateTo, startPowerOff, initBrowserHistory } from '../../lib/state/game-state.svelte';
   import { reconcileAndSchedule, onTimelineEvent, requestNotificationPermission, stopScheduler } from '../../lib/engine/scheduler';
   import type { TimelineEvent } from '../../lib/data/messages';
 
@@ -26,6 +26,8 @@
   let shutdownTimer: ReturnType<typeof setTimeout> | null = null;
 
   $effect(() => {
+    const cleanupHistory = initBrowserHistory();
+
     // Request notification permission
     requestNotificationPermission();
 
@@ -47,6 +49,7 @@
     window.addEventListener('focus', handleFocus);
 
     return () => {
+      cleanupHistory();
       unsubscribe();
       window.removeEventListener('focus', handleFocus);
       stopScheduler();

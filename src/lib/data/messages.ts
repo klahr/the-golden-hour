@@ -5,6 +5,7 @@ export interface TimelineEvent {
   contactId: string;
   conversationId: string;
   content: string;
+  image?: string;
   isOutgoing?: boolean;
   isHistory?: boolean;
   isNotification?: boolean;
@@ -39,12 +40,52 @@ export const timelineEvents: TimelineEvent[] = [
     isHistory: true,
   },
   {
+    id: 'hist-sara-party-01',
+    offsetMinutes: -4140,
+    type: 'sms',
+    contactId: 'sara',
+    conversationId: 'sara',
+    content: 'HAHA kolla!! 📸😂',
+    image: '/photos/party1.jpg',
+    isHistory: true,
+  },
+  {
+    id: 'hist-sara-party-02',
+    offsetMinutes: -4140,
+    type: 'sms',
+    contactId: 'sara',
+    conversationId: 'sara',
+    content: '',
+    image: '/photos/party2.jpg',
+    isHistory: true,
+  },
+  {
+    id: 'hist-sara-party-03',
+    offsetMinutes: -4140,
+    type: 'sms',
+    contactId: 'sara',
+    conversationId: 'sara',
+    content: 'du e helt galen fia 😂😂😂',
+    image: '/photos/party3.jpg',
+    isHistory: true,
+  },
+  {
+    id: 'hist-sara-party-reply',
+    offsetMinutes: -4130,
+    type: 'sms',
+    contactId: 'sara',
+    conversationId: 'sara',
+    content: 'HAHAHA nej radera den sista!! 🙈🙈',
+    isOutgoing: true,
+    isHistory: true,
+  },
+  {
     id: 'hist-sara-03',
     offsetMinutes: -2880,
     type: 'sms',
     contactId: 'sara',
     conversationId: 'sara',
-    content: 'hur mår erik förresten?? ❤️',
+    content: 'hur mår vincent förresten?? ❤️',
     isHistory: true,
   },
   {
@@ -81,7 +122,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'sara',
     conversationId: 'sara',
-    content: 'nervös men d går bra. erik behöver mig. d e allt som räknas ❤️',
+    content: 'nervös men d går bra. vincent behöver mig. d e allt som räknas ❤️',
     isOutgoing: true,
     isHistory: true,
   },
@@ -131,7 +172,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'mamma',
     conversationId: 'mamma',
-    content: 'Erik fick sin nya medicin idag. Han klagar på smaken men doktorn säger det går bra 🙏',
+    content: 'Vincent fick sin nya medicin idag. Han klagar på smaken men doktorn säger det går bra 🙏',
     isHistory: true,
   },
   {
@@ -140,7 +181,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'mamma',
     conversationId: 'mamma',
-    content: 'stackars lansen ❤️ säg att jag älskar honom. kommer förbi imorgon',
+    content: 'stackars liten ❤️ säg att jag älskar honom. kommer förbi imorgon',
     isOutgoing: true,
     isHistory: true,
   },
@@ -169,7 +210,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'mamma',
     conversationId: 'mamma',
-    content: 'Gumman de flyttar Erik till Karolinska i Stockholm. Hans njurar har blivit mycket sämre. De sa att det är bästa sjukhuset för transplantation.',
+    content: 'Gumman de flyttar Vincent till Karolinska i Solna. Hans njurar har blivit mycket sämre. De sa att det är bästa sjukhuset för transplantation.',
     isHistory: true,
   },
   {
@@ -202,60 +243,60 @@ export const timelineEvents: TimelineEvent[] = [
     isHistory: true,
   },
 
-  // --- Erik conversation history ---
+  // --- Vincent conversation history ---
   {
-    id: 'hist-erik-01',
+    id: 'hist-vincent-01',
     offsetMinutes: -4320,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'FIA!! kolla på min pokemon den e level 100!!! 😱😱',
     isHistory: true,
   },
   {
-    id: 'hist-erik-02',
+    id: 'hist-vincent-02',
     offsetMinutes: -4320,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'omg snygg!! 💪 vilken är d??',
     isOutgoing: true,
     isHistory: true,
   },
   {
-    id: 'hist-erik-03',
+    id: 'hist-vincent-03',
     offsetMinutes: -4320,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'charizard såklart!! 🔥🔥 när kommer du så kan jag visa',
     isHistory: true,
   },
   {
-    id: 'hist-erik-04',
+    id: 'hist-vincent-04',
     offsetMinutes: -4320,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'snart!! ❤️ du får visa allt när jag kommer',
     isOutgoing: true,
     isHistory: true,
   },
   {
-    id: 'hist-erik-05',
+    id: 'hist-vincent-05',
     offsetMinutes: -1440,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'dom flyttade mig till ett JÄTTESTORT sjukhus i stockholm!! 😱 o doktorn säger att jag får en ny njure imorgon o att DU ger den till mig!! du e bäst ❤️❤️',
     isHistory: true,
   },
   {
-    id: 'hist-erik-06',
+    id: 'hist-vincent-06',
     offsetMinutes: -1440,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'du är modigast i hela världen vet du d va?? ❤️❤️ imorgon fixar vi detta ihop',
     isOutgoing: true,
     isHistory: true,
@@ -268,7 +309,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'pappa',
     conversationId: 'pappa',
-    content: 'Hej älskling. Tänker på er. Hur är det med Erik?',
+    content: 'Hej älskling. Tänker på er. Hur är det med Vincent?',
     isHistory: true,
   },
   {
@@ -297,7 +338,7 @@ export const timelineEvents: TimelineEvent[] = [
   // ============================================================
   {
     id: 'msg-001',
-    offsetMinutes: 3,
+    offsetMinutes: 1,
     type: 'sms',
     contactId: 'mamma',
     conversationId: 'mamma',
@@ -307,8 +348,8 @@ export const timelineEvents: TimelineEvent[] = [
     id: 'msg-002',
     offsetMinutes: 3,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'FIA!! 😄 du kommer idag va?? mamma sa d!! jag har ritat en teckning till dig 🎨',
   },
   {
@@ -353,8 +394,8 @@ export const timelineEvents: TimelineEvent[] = [
     id: 'msg-007',
     offsetMinutes: 14,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'mamma ser orolig ut 😟 hon ringer dig hela tiden. var är du??',
   },
 
@@ -407,8 +448,8 @@ export const timelineEvents: TimelineEvent[] = [
     id: 'msg-012',
     offsetMinutes: 25,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'mamma gråter 😢 hon säger du kanske int hittar hit?? jag sa att du ALLTID hittar. du kommer va?? 🥺',
   },
   {
@@ -417,7 +458,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'pappa',
     conversationId: 'pappa',
-    content: 'Fia, mamma ringde mig. Var är du någonstans? Erik väntar på dig. Snälla ring sjukhuset om du ser detta ❤️',
+    content: 'Fia, mamma ringde mig. Var är du någonstans? Vincent väntar på dig. Snälla ring sjukhuset om du ser detta ❤️',
   },
   {
     id: 'msg-014',
@@ -433,7 +474,7 @@ export const timelineEvents: TimelineEvent[] = [
 
   // ============================================================
   // Phase 3: Desperation (30-50 min)
-  // Panic. Time is running out. Erik is getting worse.
+  // Panic. Time is running out. Vincent is getting worse.
   // ============================================================
   {
     id: 'msg-015',
@@ -469,11 +510,11 @@ export const timelineEvents: TimelineEvent[] = [
     id: 'msg-018',
     offsetMinutes: 37,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'jag är rädd 😢 doktorn säger att operationen kanske int blir av. men du kommer va?? snälla 🥺🥺',
     isNotification: true,
-    notificationTitle: 'Erik 👦',
+    notificationTitle: 'Vincent 👦',
     notificationBody: 'jag är rädd 😢 kommer du snart??',
   },
   {
@@ -515,8 +556,8 @@ export const timelineEvents: TimelineEvent[] = [
     id: 'msg-023',
     offsetMinutes: 45,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'mamma säger att du kanske tappat telefonen 😢 att du kanske int hittar hit utan den. jag önskar jag kunde hjälpa dig hitta vägen',
   },
   {
@@ -525,7 +566,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'mamma',
     conversationId: 'mamma',
-    content: 'De stänger operationssalen. De sa att tiden är ute. Jag håller Eriks hand och han viskar ditt namn 💔',
+    content: 'De stänger operationssalen. De sa att tiden är ute. Jag håller Vincents hand och han viskar ditt namn 💔',
   },
 
   // ============================================================
@@ -536,8 +577,8 @@ export const timelineEvents: TimelineEvent[] = [
     id: 'msg-025',
     offsetMinutes: 49,
     type: 'sms',
-    contactId: 'erik',
-    conversationId: 'erik',
+    contactId: 'vincent',
+    conversationId: 'vincent',
     content: 'hoppas du int är ledsen. jag älskar dig ändå ❤️ mamma säger du säkert ville komma men int kunde',
   },
   {
@@ -568,7 +609,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'sara',
     conversationId: 'sara',
-    content: 'vet int va jag ska säga. erik är borta. din mamma är i chock. jag letade överallt efter dig... om du hittar telefonen nånstans ring ngn. snälla 💔💔',
+    content: 'vet int va jag ska säga. vincent är borta. din mamma är i chock. jag letade överallt efter dig... om du hittar telefonen nånstans ring ngn. snälla 💔💔',
   },
   {
     id: 'msg-029',
@@ -576,7 +617,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'pappa',
     conversationId: 'pappa',
-    content: 'Erik gick bort. Han frågade efter dig in i det sista. Mamma tror att du kanske tappade telefonen på vägen.',
+    content: 'Vincent gick bort. Han frågade efter dig in i det sista. Mamma tror att du kanske tappade telefonen på vägen.',
   },
   {
     id: 'msg-030',

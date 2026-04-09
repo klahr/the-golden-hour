@@ -44,7 +44,7 @@ Jag MÅSTE vara där senast kl 10!! 🏥`,
     content: `- Legitimation (VIKTIG!!)
 - Ombyten (dom sa 2 dagar)
 - Laddare
-- Eriks nya pokemon-kort (överraskning 🎁)
+- Vincents nya pokemon-kort (överraskning 🎁)
 - Boken mamma ville ha tillbaka
 - Hörlurar
 - Tuggummi mot nerverna lol`,
@@ -55,15 +55,15 @@ Jag MÅSTE vara där senast kl 10!! 🏥`,
     title: 'Vad doktorn sa om operationen',
     content: `Telefonsamtal med transplantationskoordinator (Maria Ekblom) 2026-01-08:
 
-- Erik behöver ny njure, hans fungerar inte längre
+- Vincent behöver ny njure, hans fungerar inte längre
 - Jag är enda matchningen (AB- blodtyp, bara 1% har den)
 - Operationen tar ca 4-5 timmar
 - Jag kommer sova hela tiden, vaknar sen
 - Återhämtning 4-6 veckor
 - Risk finns men väldigt liten sa hon
-- Erik kan leva ett normalt liv efteråt ❤️
+- Vincent kan leva ett normalt liv efteråt ❤️
 
-Uppdatering igår: De flyttar Erik till Karolinska i Stockholm,
+Uppdatering igår: De flyttar Vincent till Karolinska i Solna,
 operation imorgon. Jag träffar Dr. Forsberg på plats.
 
 JAG GÖR DET. Självklart gör jag det.

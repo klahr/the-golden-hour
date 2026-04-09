@@ -14,11 +14,11 @@ export const contacts: Record<string, Contact> = {
     photo: '/photos/mamma.jpg',
     relation: 'Mamma',
   },
-  erik: {
-    id: 'erik',
-    name: 'Erik',
+  vincent: {
+    id: 'vincent',
+    name: 'Vincent',
     emoji: '\ud83d\udc66',
-    photo: '/photos/erik.jpg',
+    photo: '/photos/vincent.jpg',
     relation: 'Lillebror',
   },
   sara: {

@@ -16,7 +16,7 @@ export interface PatientInfo {
 }
 
 export const patientInfo: PatientInfo = {
-  name: 'Erik Lindqvist',
+  name: 'Vincent Lindqvist',
   age: 10,
   bloodType: 'AB-',
   condition: 'Akut njursvikt - vantar pa transplantation',

@@ -95,6 +95,7 @@ export const speedMultiplier = getSpeedMultiplier();
 
 let state = $state<GameState>(loadState());
 let saveTimeout: ReturnType<typeof setTimeout> | null = null;
+let popStateSuppressed = false;
 
 function debouncedSave() {
   if (saveTimeout) clearTimeout(saveTimeout);
@@ -116,10 +117,13 @@ export function navigateTo(app: AppId, conversationId?: string): void {
   if (conversationId !== undefined) {
     state.currentConversation = conversationId;
   }
+  if (typeof window !== 'undefined') {
+    history.pushState({ navDepth: state.navStack.length }, '');
+  }
   debouncedSave();
 }
 
-export function navigateBack(): void {
+function navigateBackInternal(): void {
   if (state.navStack.length <= 1) return;
   state.navStack = state.navStack.slice(0, -1);
   state.currentApp = state.navStack[state.navStack.length - 1];
@@ -129,11 +133,46 @@ export function navigateBack(): void {
   debouncedSave();
 }
 
+export function navigateBack(): void {
+  if (state.navStack.length <= 1) return;
+  popStateSuppressed = true;
+  history.back();
+  navigateBackInternal();
+}
+
 export function navigateHome(): void {
+  const stepsBack = state.navStack.length - 1;
   state.navStack = ['home'];
   state.currentApp = 'home';
   state.currentConversation = null;
+  if (typeof window !== 'undefined' && stepsBack > 0) {
+    popStateSuppressed = true;
+    history.go(-stepsBack);
+  }
   debouncedSave();
+}
+
+function handlePopState(): void {
+  if (popStateSuppressed) {
+    popStateSuppressed = false;
+    return;
+  }
+  navigateBackInternal();
+}
+
+export function initBrowserHistory(): () => void {
+  if (typeof window === 'undefined') return () => {};
+
+  // Set base history entry
+  history.replaceState({ navDepth: 1 }, '');
+
+  // Push entries for each level beyond home to match restored navStack
+  for (let i = 1; i < state.navStack.length; i++) {
+    history.pushState({ navDepth: i + 1 }, '');
+  }
+
+  window.addEventListener('popstate', handlePopState);
+  return () => window.removeEventListener('popstate', handlePopState);
 }
 
 export function markMessageRead(id: string): void {

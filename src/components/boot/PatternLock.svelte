@@ -146,17 +146,17 @@
   {#if showHint}
     <div class="hint">
       <div class="hint-icon">&#128221;</div>
-      <div class="hint-text">Minnesapp: "Kom ihag! Monstret ar ett L fran ovre vanstra hornet."</div>
+      <div class="hint-text">Minnesapp: "Kom ihåg! Mönstret är ett L från övre vänstra hörnet."</div>
     </div>
   {/if}
 
   <div class="pattern-area" class:shaking>
-    <p class="instructions">Rita lasmonstret</p>
+    <p class="instructions">Rita låsmönstret</p>
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <svg
       viewBox="0 0 300 300"
       role="application"
-      aria-label="Lasmonstergrid"
+      aria-label="Låsmönstergrid"
       onpointerdown={handlePointerDown}
       onpointermove={handlePointerMove}
       onpointerup={handlePointerUp}
@@ -214,9 +214,9 @@
 
   <div class="footer">
     {#if attempts > 0 && !showHint}
-      <p class="attempt-text">Fel monster. {3 - attempts} forsok kvar.</p>
+      <p class="attempt-text">Fel mönster. {3 - attempts} försök kvar.</p>
     {/if}
-    <button class="emergency-btn">Nodsam tal</button>
+    <button class="emergency-btn">Nödsamtal</button>
   </div>
 </div>
 
