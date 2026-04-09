@@ -97,10 +97,24 @@ export function formatListTimestamp(offsetMinutes: number): string {
   return date.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' });
 }
 
+const textSmileys: [RegExp, string][] = [
+  [/;D/g, '😜'],
+  [/:D/g, '😄'],
+  [/:\)/g, '🙂'],
+  [/;\)/g, '😉'],
+  [/:P/g, '😛'],
+  [/:\(/g, '😞'],
+  [/<3/g, '❤️'],
+];
+
 export function resolveContent(text: string): string {
-  return text
+  let result = text
     .replace(/\{surgeryTime\}/g, getSurgeryTimeFormatted())
     .replace(/\{arrivalTime\}/g, getArrivalTimeFormatted());
+  for (const [pattern, emoji] of textSmileys) {
+    result = result.replace(pattern, emoji);
+  }
+  return result;
 }
 
 export function getArrivalTimeFormatted(): string {

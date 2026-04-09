@@ -41,6 +41,27 @@ export const contacts: Record<string, Contact> = {
     photo: '/photos/pappa.jpg',
     relation: 'Pappa',
   },
+  victor: {
+    id: 'victor',
+    name: 'Victor W',
+    emoji: '\ud83d\ude0f',
+    photo: '/photos/victor.jpg',
+    relation: '',
+  },
+  felicia: {
+    id: 'felicia',
+    name: 'Felicia H',
+    emoji: '\ud83d\udc69',
+    photo: '/photos/felicia.jpg',
+    relation: 'Klasskompis',
+  },
+  olivia: {
+    id: 'olivia',
+    name: 'Olivia',
+    emoji: '\ud83c\udf38',
+    photo: '/photos/olivia.jpg',
+    relation: 'Skolkompis',
+  },
   mormor: {
     id: 'mormor',
     name: 'Mormor',

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { getState, updateState, unlockMessage, triggerGameOver, computeSurgeryTime } from './lib/state/game-state.svelte';
-  import { getHistoryMessageIds } from './lib/data/messages';
+  import { getState, updateState, unlockMessage, markMessageRead, markConversationRead, triggerGameOver, computeSurgeryTime } from './lib/state/game-state.svelte';
+  import { getHistoryMessageIds, getConversationIds } from './lib/data/messages';
   import BootSequence from './components/boot/BootSequence.svelte';
   import PowerOffSequence from './components/boot/PowerOffSequence.svelte';
   import PatternLock from './components/boot/PatternLock.svelte';
@@ -11,9 +11,14 @@
   const state = getState();
 
   function startPhone() {
-    // Unlock all history messages so conversations have context
-    for (const id of getHistoryMessageIds()) {
+    // Unlock all history messages and mark everything as read
+    const historyIds = getHistoryMessageIds();
+    for (const id of historyIds) {
       unlockMessage(id);
+      markMessageRead(id);
+    }
+    for (const convId of getConversationIds()) {
+      markConversationRead(convId);
     }
     const now = Date.now();
     updateState({
