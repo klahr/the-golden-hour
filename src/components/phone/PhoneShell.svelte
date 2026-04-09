@@ -1,8 +1,6 @@
 <script lang="ts">
-  import { getState, navigateTo, updateState } from '../../lib/state/game-state.svelte';
+  import { getState, navigateTo, startPowerOff } from '../../lib/state/game-state.svelte';
   import { reconcileAndSchedule, onTimelineEvent, requestNotificationPermission, stopScheduler } from '../../lib/engine/scheduler';
-  import { isGameTimeUp, getBatteryPercent } from '../../lib/engine/clock.svelte';
-  import { triggerGameOver } from '../../lib/state/game-state.svelte';
   import type { TimelineEvent } from '../../lib/data/messages';
 
   import StatusBar from './StatusBar.svelte';
@@ -17,12 +15,15 @@
   import GalleryGrid from '../apps/gallery/GalleryGrid.svelte';
   import HealthApp from '../apps/health/HealthApp.svelte';
   import NotesApp from '../apps/notes/NotesApp.svelte';
+  import MapsApp from '../apps/maps/MapsApp.svelte';
   import SettingsApp from '../apps/settings/SettingsApp.svelte';
 
   const gameState = getState();
 
   let currentNotification: TimelineEvent | null = $state(null);
   let incomingCall: TimelineEvent | null = $state(null);
+
+  let shutdownTimer: ReturnType<typeof setTimeout> | null = null;
 
   $effect(() => {
     // Request notification permission
@@ -41,22 +42,44 @@
       }
     });
 
-    // Check for game over periodically
-    const gameOverCheck = setInterval(() => {
-      if (isGameTimeUp() || getBatteryPercent() <= 0) {
-        triggerGameOver();
-      }
-    }, 5000);
-
     // Re-reconcile on page focus (in case we were backgrounded)
     const handleFocus = () => reconcileAndSchedule();
     window.addEventListener('focus', handleFocus);
 
     return () => {
       unsubscribe();
-      clearInterval(gameOverCheck);
       window.removeEventListener('focus', handleFocus);
       stopScheduler();
+    };
+  });
+
+  // Monitor for shutdown: all messages read + 5 second delay
+  $effect(() => {
+    if (!gameState.timelineComplete) return;
+
+    // Check all real-time messages (msg-*) except the system message
+    const readableIds = gameState.unlockedMessages.filter(
+      id => id.startsWith('msg-') && id !== 'msg-032'
+    );
+    const allRead = readableIds.length > 0 &&
+      readableIds.every(id => gameState.readMessages.includes(id));
+
+    if (allRead) {
+      if (!shutdownTimer) {
+        shutdownTimer = setTimeout(() => startPowerOff(), 5000);
+      }
+    } else {
+      if (shutdownTimer) {
+        clearTimeout(shutdownTimer);
+        shutdownTimer = null;
+      }
+    }
+
+    return () => {
+      if (shutdownTimer) {
+        clearTimeout(shutdownTimer);
+        shutdownTimer = null;
+      }
     };
   });
 
@@ -94,6 +117,8 @@
       <HealthApp />
     {:else if gameState.currentApp === 'notes'}
       <NotesApp />
+    {:else if gameState.currentApp === 'maps'}
+      <MapsApp />
     {:else if gameState.currentApp === 'settings'}
       <SettingsApp />
     {:else}

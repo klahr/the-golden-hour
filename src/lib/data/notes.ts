@@ -16,7 +16,7 @@ Solna
 Från lägenheten (Fridhemsplan):
 
 1. Gå till Fridhemsplan tunnelbana
-2. Ta GRÖNA LINJEN mot Hässelby strand
+2. Ta GRÖNA LINJEN mot Hagsätra/Skarpnäck
 3. Byt vid Odenplan till PENDELTÅG mot Märsta
 4. Gå av vid SOLNA STATION
 5. Gå ut höger ur stationen
@@ -53,7 +53,7 @@ Jag MÅSTE vara där senast kl 10!! 🏥`,
   {
     id: 'note-003',
     title: 'Vad doktorn sa om operationen',
-    content: `Samtal med Dr. Forsberg 2026-01-08:
+    content: `Telefonsamtal med transplantationskoordinator (Maria Ekblom) 2026-01-08:
 
 - Erik behöver ny njure, hans fungerar inte längre
 - Jag är enda matchningen (AB- blodtyp, bara 1% har den)
@@ -63,8 +63,11 @@ Jag MÅSTE vara där senast kl 10!! 🏥`,
 - Risk finns men väldigt liten sa hon
 - Erik kan leva ett normalt liv efteråt ❤️
 
+Uppdatering igår: De flyttar Erik till Karolinska i Stockholm,
+operation imorgon. Jag träffar Dr. Forsberg på plats.
+
 JAG GÖR DET. Självklart gör jag det.
 Han är min lillebror.`,
-    timestamp: '8 jan',
+    timestamp: 'Igår kl 21:45',
   },
 ];

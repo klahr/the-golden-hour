@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { getState, updateState, unlockMessage } from './lib/state/game-state.svelte';
+  import { getState, updateState, unlockMessage, triggerGameOver } from './lib/state/game-state.svelte';
   import { getHistoryMessageIds } from './lib/data/messages';
   import BootSequence from './components/boot/BootSequence.svelte';
+  import PowerOffSequence from './components/boot/PowerOffSequence.svelte';
   import PatternLock from './components/boot/PatternLock.svelte';
   import PhoneShell from './components/phone/PhoneShell.svelte';
   import GameOver from './components/gameover/GameOver.svelte';
@@ -24,6 +25,8 @@
 
 {#if state.permanentlyLocked || state.phase === 'gameover'}
   <GameOver />
+{:else if state.phase === 'poweroff'}
+  <PowerOffSequence oncomplete={triggerGameOver} />
 {:else if state.phase === 'intro'}
   <IntroScreen onstart={() => updateState({ phase: 'boot' })} />
 {:else if state.phase === 'boot'}

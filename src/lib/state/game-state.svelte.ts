@@ -1,5 +1,5 @@
-export type AppId = 'home' | 'messages' | 'gallery' | 'health' | 'notes' | 'settings' | 'conversation';
-export type Phase = 'intro' | 'boot' | 'pattern-lock' | 'phone' | 'gameover';
+export type AppId = 'home' | 'messages' | 'gallery' | 'health' | 'notes' | 'maps' | 'settings' | 'conversation';
+export type Phase = 'intro' | 'boot' | 'pattern-lock' | 'phone' | 'poweroff' | 'gameover';
 
 export interface GameState {
   version: number;
@@ -15,6 +15,7 @@ export interface GameState {
   playerChoices: Record<string, string>;
   notificationsPermission: boolean;
   permanentlyLocked: boolean;
+  timelineComplete: boolean;
 }
 
 const STORAGE_KEY = 'sista-svaret-state';
@@ -35,6 +36,7 @@ function defaultState(): GameState {
     playerChoices: {},
     notificationsPermission: false,
     permanentlyLocked: false,
+    timelineComplete: false,
   };
 }
 
@@ -160,6 +162,18 @@ export function markConversationUnread(conversationId: string): void {
     state.readConversations = state.readConversations.filter(id => id !== conversationId);
     debouncedSave();
   }
+}
+
+export function markTimelineComplete(): void {
+  if (!state.timelineComplete) {
+    state.timelineComplete = true;
+    debouncedSave();
+  }
+}
+
+export function startPowerOff(): void {
+  state.phase = 'poweroff';
+  saveState(state);
 }
 
 export function triggerGameOver(): void {

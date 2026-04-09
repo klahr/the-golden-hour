@@ -1,5 +1,5 @@
 import { timelineEvents, type TimelineEvent } from '../data/messages';
-import { getState, unlockMessage, markConversationUnread, triggerGameOver, speedMultiplier } from '../state/game-state.svelte';
+import { getState, unlockMessage, markConversationUnread, markTimelineComplete, speedMultiplier } from '../state/game-state.svelte';
 import { contacts } from '../data/contacts';
 import { vibrateNotification, vibrateCall, vibrateUrgent } from './haptics';
 
@@ -32,7 +32,7 @@ function fireEvent(event: TimelineEvent): void {
   markConversationUnread(event.conversationId);
 
   if (event.type === 'system' && event.id === 'msg-032') {
-    triggerGameOver();
+    markTimelineComplete();
   }
 
   // Vibrate based on message urgency
@@ -83,8 +83,7 @@ export function reconcileAndSchedule(): void {
       if (!state.unlockedMessages.includes(event.id)) {
         unlockMessage(event.id);
         if (event.type === 'system' && event.id === 'msg-032') {
-          triggerGameOver();
-          return;
+          markTimelineComplete();
         }
       }
     } else {
