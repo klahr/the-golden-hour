@@ -11,25 +11,26 @@
 <div class="notes-app">
   <div class="header">
     <h1>Anteckningar</h1>
+    <p class="subtitle">{notes.length} anteckningar</p>
   </div>
 
   <div class="notes-list">
     {#each notes as note}
-      <button class="note-card" class:pinned={note.pinned} onclick={() => toggle(note.id)}>
-        <div class="note-header">
-          <div class="note-title-row">
-            {#if note.pinned}
-              <span class="pin">&#128204;</span>
-            {/if}
-            <span class="note-title">{note.title}</span>
-          </div>
-          <span class="note-time">{note.timestamp}</span>
-        </div>
-        {#if expandedId === note.id}
-          <pre class="note-content">{note.content}</pre>
-        {:else}
-          <p class="note-preview">{note.content.slice(0, 60)}...</p>
+      <button class="note-card" class:expanded={expandedId === note.id} onclick={() => toggle(note.id)}>
+        {#if note.pinned}
+          <div class="pin-strip"></div>
         {/if}
+        <div class="note-inner">
+          <div class="note-top">
+            <span class="note-title">{note.title}</span>
+            <span class="note-time">{note.timestamp}</span>
+          </div>
+          {#if expandedId === note.id}
+            <pre class="note-content">{note.content}</pre>
+          {:else}
+            <p class="note-preview">{note.content.slice(0, 80)}...</p>
+          {/if}
+        </div>
       </button>
     {/each}
   </div>
@@ -39,14 +40,14 @@
   .notes-app {
     height: 100%;
     overflow-y: auto;
-    background: var(--app-bg);
+    background: #f2f2f7;
   }
 
   .header {
-    padding: 8px 20px 10px;
+    padding: 12px 20px 14px;
     position: sticky;
     top: 0;
-    background: var(--app-bg);
+    background: #f2f2f7;
     z-index: 10;
   }
 
@@ -58,64 +59,74 @@
     letter-spacing: -0.5px;
   }
 
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 2px 0 0;
+  }
+
   .notes-list {
-    padding: 0 16px 20px;
+    padding: 0 16px 24px;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
 
   .note-card {
-    background: var(--card-bg);
+    background: #fff;
     border-radius: 12px;
-    padding: 14px;
+    padding: 0;
     text-align: left;
     border: none;
     cursor: pointer;
     font-family: var(--font-system);
     width: 100%;
-    transition: transform 0.15s;
+    overflow: hidden;
+    box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: transform 0.12s ease;
+    display: flex;
   }
 
   .note-card:active {
     transform: scale(0.98);
   }
 
-  .note-card.pinned {
-    border-left: 3px solid #007aff;
+  .pin-strip {
+    width: 4px;
+    background: linear-gradient(180deg, #ffd60a 0%, #f5c800 100%);
+    flex-shrink: 0;
+    border-radius: 12px 0 0 12px;
   }
 
-  .note-header {
+  .note-inner {
+    padding: 14px 16px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .note-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: baseline;
     margin-bottom: 6px;
-  }
-
-  .note-title-row {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .pin {
-    font-size: 14px;
+    gap: 12px;
   }
 
   .note-title {
     font-size: 16px;
     font-weight: 600;
     color: #000;
+    letter-spacing: -0.2px;
   }
 
   .note-time {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-secondary);
     flex-shrink: 0;
   }
 
   .note-preview {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary);
     line-height: 1.4;
     margin: 0;
@@ -126,8 +137,8 @@
 
   .note-content {
     font-size: 14px;
-    color: #000;
-    line-height: 1.5;
+    color: #1c1c1e;
+    line-height: 1.6;
     margin: 0;
     white-space: pre-wrap;
     word-wrap: break-word;

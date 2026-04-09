@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getState, markMessageRead } from '../../../lib/state/game-state.svelte';
-  import { getConversationMessages } from '../../../lib/data/messages';
+  import { getConversationMessages, timelineEvents } from '../../../lib/data/messages';
   import { getContact } from '../../../lib/data/contacts';
   import MessageBubble from './MessageBubble.svelte';
   import GlitchKeyboard from './GlitchKeyboard.svelte';
@@ -14,10 +14,23 @@
   let sendFailed: boolean = $state(false);
   let messagesEnd: HTMLDivElement;
 
-  $effect(() => {
-    for (const msg of messages) {
-      markMessageRead(msg.id);
+  // Mark messages as read on open and keep marking as new ones arrive
+  function markAllRead() {
+    for (const e of timelineEvents) {
+      if (e.conversationId === conversationId && gameState.unlockedMessages.includes(e.id)) {
+        markMessageRead(e.id);
+      }
     }
+  }
+
+  $effect(() => {
+    // Re-run whenever unlockedMessages changes
+    gameState.unlockedMessages;
+    markAllRead();
+
+    // Also poll in case reactivity misses an update
+    const interval = setInterval(markAllRead, 1000);
+    return () => clearInterval(interval);
   });
 
   $effect(() => {

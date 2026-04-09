@@ -1,31 +1,16 @@
 <script lang="ts">
-  let showText = $state(false);
-  let showSecondary = $state(false);
-
-  $effect(() => {
-    setTimeout(() => showText = true, 2000);
-    setTimeout(() => showSecondary = true, 4000);
-  });
+  // Battery is always visible
 </script>
 
 <div class="gameover">
   <div class="flicker-in"></div>
 
-  {#if showText}
-    <div class="message">
-      <p class="primary">Vagbeskrivningen lag i telefonen.</p>
-      <p class="primary">Hon hittade aldrig fram.</p>
-    </div>
-  {/if}
-
-  {#if showSecondary}
-    <div class="battery-icon">
-      <svg viewBox="0 0 40 24" fill="none">
-        <rect x="2" y="4" width="32" height="16" rx="2" stroke="#330000" stroke-width="1"/>
-        <rect x="34" y="8" width="4" height="8" rx="1" fill="#330000"/>
-      </svg>
-    </div>
-  {/if}
+  <div class="battery-icon">
+    <svg viewBox="0 0 60 32" fill="none">
+      <rect x="2" y="4" width="48" height="24" rx="3" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+      <rect x="50" y="10" width="6" height="12" rx="2" fill="rgba(255,255,255,0.06)"/>
+    </svg>
+  </div>
 </div>
 
 <style>
@@ -37,7 +22,6 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 40px;
     position: relative;
   }
 
@@ -45,7 +29,7 @@
     position: absolute;
     inset: 0;
     background: #000;
-    animation: flickerDie 2s ease forwards;
+    animation: flickerDie 2.5s ease forwards;
   }
 
   @keyframes flickerDie {
@@ -59,32 +43,12 @@
     100% { opacity: 0; pointer-events: none; }
   }
 
-  .message {
-    text-align: center;
-    animation: fadeInSlow 3s ease;
-  }
-
-  .primary {
-    font-size: 18px;
-    font-weight: 300;
-    color: rgba(255, 255, 255, 0.12);
-    letter-spacing: 1px;
-    margin: 4px 0;
-    line-height: 1.6;
-  }
-
   .battery-icon {
-    animation: fadeInSlow 2s ease;
-    opacity: 0.15;
+    opacity: 1;
   }
 
   .battery-icon svg {
-    width: 40px;
-    height: 24px;
-  }
-
-  @keyframes fadeInSlow {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    width: 60px;
+    height: 32px;
   }
 </style>

@@ -82,6 +82,7 @@ export function reconcileAndSchedule(): void {
       // Event should have already fired - unlock it silently
       if (!state.unlockedMessages.includes(event.id)) {
         unlockMessage(event.id);
+        markConversationUnread(event.conversationId);
         if (event.type === 'system' && event.id === 'msg-032') {
           markTimelineComplete();
         }

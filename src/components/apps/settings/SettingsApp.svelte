@@ -1,7 +1,15 @@
 <script lang="ts">
   import { getBatteryPercent } from '../../../lib/engine/clock.svelte';
-  import { getState, resetGame } from '../../../lib/state/game-state.svelte';
+  import { getState, resetGame, updateState } from '../../../lib/state/game-state.svelte';
   import { speedMultiplier } from '../../../lib/state/game-state.svelte';
+  import { reconcileAndSchedule } from '../../../lib/engine/scheduler';
+
+  function skipFiveMinutes() {
+    const s = getState();
+    if (!s.startedAt) return;
+    updateState({ startedAt: s.startedAt - 5 * 60 * 1000 });
+    reconcileAndSchedule();
+  }
 
   let battery = $state(100);
 
@@ -13,9 +21,9 @@
   });
 
   let batteryColor = $derived(
-    battery > 50 ? 'var(--battery-green)' :
-    battery > 20 ? 'var(--battery-yellow)' :
-    'var(--battery-red)'
+    battery > 50 ? '#30d158' :
+    battery > 20 ? '#ffd60a' :
+    '#ff453a'
   );
 </script>
 
@@ -31,10 +39,12 @@
         <span class="label">Batteriniva</span>
         <span class="value" style:color={batteryColor}>{battery}%</span>
       </div>
-      <div class="battery-bar">
-        <div class="battery-fill" style:width="{battery}%" style:background={batteryColor}></div>
+      <div class="battery-bar-wrap">
+        <div class="battery-bar">
+          <div class="battery-fill" style:width="{battery}%" style:background={batteryColor}></div>
+        </div>
       </div>
-      <div class="setting-row">
+      <div class="setting-row last">
         <span class="label">Tillstand</span>
         <span class="value">{battery > 20 ? 'Normalt' : battery > 5 ? 'Lagt' : 'Kritiskt'}</span>
       </div>
@@ -58,41 +68,47 @@
       </div>
       <div class="setting-row">
         <span class="label">Lagring</span>
-        <span class="value">47.3 GB / 128 GB</span>
+        <span class="value">47.3 / 128 GB</span>
       </div>
-      <div class="setting-row">
-        <span class="label">Seriernummer</span>
-        <span class="value">NRD-7P-2025-4821</span>
+      <div class="setting-row last">
+        <span class="label">Serienummer</span>
+        <span class="value mono">NRD-7P-2025-4821</span>
       </div>
     </div>
   </div>
 
-  {#if speedMultiplier > 1}
-    <div class="section">
-      <div class="section-label">UTVECKLARVERKTYG</div>
-      <div class="card">
+  <div class="section">
+    <div class="section-label">UTVECKLARVERKTYG</div>
+    <div class="card">
+      {#if speedMultiplier > 1}
         <div class="setting-row">
           <span class="label">Tidsmultiplikator</span>
           <span class="value">{speedMultiplier}x</span>
         </div>
+      {/if}
+      <div class="btn-wrap">
+        <button class="debug-btn" onclick={skipFiveMinutes}>Hoppa 5 minuter</button>
+      </div>
+      <div class="btn-wrap">
         <button class="reset-btn" onclick={resetGame}>Aterstall spelet</button>
       </div>
     </div>
-  {/if}
+  </div>
 </div>
 
 <style>
   .settings {
     height: 100%;
     overflow-y: auto;
-    background: var(--app-bg);
+    background: #f2f2f7;
+    padding-bottom: 24px;
   }
 
   .header {
-    padding: 8px 20px 10px;
+    padding: 12px 20px 14px;
     position: sticky;
     top: 0;
-    background: var(--app-bg);
+    background: #f2f2f7;
     z-index: 10;
   }
 
@@ -105,71 +121,101 @@
   }
 
   .section {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
 
   .section-label {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-secondary);
-    padding: 8px 16px 6px;
-    text-transform: uppercase;
+    padding: 0 20px 6px;
     letter-spacing: 0.5px;
+    font-weight: 500;
   }
 
   .card {
-    background: var(--card-bg);
+    background: #fff;
     margin: 0 16px;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.04);
   }
 
   .setting-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--separator);
+    padding: 13px 16px;
+    border-bottom: 0.5px solid var(--separator);
   }
 
-  .setting-row:last-child {
+  .setting-row.last {
     border-bottom: none;
   }
 
   .label {
-    font-size: 15px;
-    color: #000;
+    font-size: 16px;
+    color: #1c1c1e;
   }
 
   .value {
-    font-size: 15px;
+    font-size: 16px;
     color: var(--text-secondary);
   }
 
+  .value.mono {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+  }
+
+  .battery-bar-wrap {
+    padding: 0 16px 10px;
+  }
+
   .battery-bar {
-    height: 8px;
+    height: 6px;
     background: #e5e5ea;
-    margin: 0 14px 8px;
-    border-radius: 4px;
+    border-radius: 3px;
     overflow: hidden;
   }
 
   .battery-fill {
     height: 100%;
-    border-radius: 4px;
+    border-radius: 3px;
     transition: width 1s linear;
   }
 
+  .btn-wrap {
+    padding: 4px 16px 14px;
+  }
+
   .reset-btn {
-    width: calc(100% - 28px);
-    margin: 8px 14px 12px;
-    padding: 10px;
-    background: var(--danger);
+    width: 100%;
+    padding: 12px;
+    background: #ff3b30;
     color: #fff;
     border: none;
-    border-radius: 8px;
-    font-size: 14px;
+    border-radius: 10px;
+    font-size: 16px;
     font-weight: 600;
     font-family: var(--font-system);
     cursor: pointer;
+  }
+
+  .debug-btn {
+    width: 100%;
+    padding: 12px;
+    background: #007aff;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: var(--font-system);
+    cursor: pointer;
+  }
+
+  .debug-btn:active,
+  .reset-btn:active {
+    opacity: 0.8;
   }
 </style>

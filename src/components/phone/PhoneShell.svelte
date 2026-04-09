@@ -66,7 +66,7 @@
 
     if (allRead) {
       if (!shutdownTimer) {
-        shutdownTimer = setTimeout(() => startPowerOff(), 5000);
+        shutdownTimer = setTimeout(() => startPowerOff(), 15000);
       }
     } else {
       if (shutdownTimer) {

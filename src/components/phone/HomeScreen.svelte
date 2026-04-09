@@ -1,7 +1,6 @@
 <script lang="ts">
   import { navigateTo, getState } from '../../lib/state/game-state.svelte';
   import { vibrateShort, vibrateError } from '../../lib/engine/haptics';
-  import { getConversationPreviews } from '../../lib/data/messages';
 
   const state = getState();
 
@@ -18,15 +17,16 @@
     label: string;
     emoji: string;
     appId: string;
+    color: string;
   }
 
   const apps: AppIcon[] = [
-    { id: 'messages', label: 'Meddelanden', emoji: '\ud83d\udcac', appId: 'messages' },
-    { id: 'notes', label: 'Anteckningar', emoji: '\ud83d\udcdd', appId: 'notes' },
-    { id: 'maps', label: 'Kartor', emoji: '\ud83d\uddfa\ufe0f', appId: 'maps' },
-    { id: 'gallery', label: 'Galleri', emoji: '\ud83d\uddbc\ufe0f', appId: 'gallery' },
-    { id: 'health', label: 'H\u00e4lsa', emoji: '\u2764\ufe0f', appId: 'health' },
-    { id: 'settings', label: 'Inst\u00e4llningar', emoji: '\u2699\ufe0f', appId: 'settings' },
+    { id: 'messages', label: 'Meddelanden', emoji: '\ud83d\udcac', appId: 'messages', color: 'linear-gradient(135deg, #5dce55 0%, #34b829 100%)' },
+    { id: 'notes', label: 'Anteckningar', emoji: '\ud83d\udcdd', appId: 'notes', color: 'linear-gradient(135deg, #ffd60a 0%, #f5c800 100%)' },
+    { id: 'maps', label: 'Kartor', emoji: '\ud83d\uddfa\ufe0f', appId: 'maps', color: 'linear-gradient(135deg, #4cd964 0%, #30b850 50%, #28a745 100%)' },
+    { id: 'gallery', label: 'Galleri', emoji: '\ud83d\uddbc\ufe0f', appId: 'gallery', color: 'linear-gradient(135deg, #ff6b6b 0%, #ee5a24 50%, #f39c12 100%)' },
+    { id: 'health', label: 'H\u00e4lsa', emoji: '\u2764\ufe0f', appId: 'health', color: 'linear-gradient(135deg, #ff2d55 0%, #e91e63 100%)' },
+    { id: 'settings', label: 'Inst\u00e4llningar', emoji: '\u2699\ufe0f', appId: 'settings', color: 'linear-gradient(135deg, #8e8e93 0%, #636366 100%)' },
   ];
 
   function isLocked(appId: string): boolean {
@@ -49,7 +49,7 @@
   <div class="app-grid">
     {#each apps as app}
       <button class="app-icon" class:locked={isLocked(app.appId)} onclick={() => openApp(app.appId)}>
-        <div class="icon-circle">
+        <div class="icon-square" style:background={app.color}>
           <span class="emoji">{app.emoji}</span>
           {#if isLocked(app.appId)}
             <div class="lock-badge">&#128274;</div>
@@ -86,48 +86,45 @@
     z-index: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 28px 20px;
-    padding: 20px 28px 32px;
+    gap: 24px 0;
+    padding: 16px 24px 32px;
     width: 100%;
-    max-width: 360px;
+    max-width: 380px;
   }
 
   .app-icon {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: none;
     border: none;
     cursor: pointer;
-    padding: 4px;
+    padding: 0;
     color: #fff;
     font-family: var(--font-system);
-    transition: transform 0.12s ease;
+    transition: transform 0.1s ease;
   }
 
   .app-icon:active {
-    transform: scale(0.88);
+    transform: scale(0.85);
   }
 
-  .icon-circle {
-    width: 62px;
-    height: 62px;
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+  .icon-square {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   }
 
   .emoji {
-    font-size: 28px;
+    font-size: 30px;
     line-height: 1;
+    filter: saturate(0) brightness(10);
   }
 
   .app-icon.locked {
@@ -158,14 +155,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
   }
 
   .badge {
     position: absolute;
     top: -5px;
     right: -5px;
-    background: var(--danger);
+    background: #ff3b30;
     color: #fff;
     font-size: 12px;
     font-weight: 700;
@@ -176,14 +173,14 @@
     align-items: center;
     justify-content: center;
     padding: 0 5px;
-    box-shadow: 0 1px 4px rgba(255, 59, 48, 0.4);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
 
   .label {
     font-size: 11px;
     font-weight: 500;
-    opacity: 0.9;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    opacity: 0.95;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
     letter-spacing: -0.1px;
   }
 </style>

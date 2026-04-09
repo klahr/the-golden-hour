@@ -16,6 +16,10 @@
 <div class="messages-list">
   <div class="header">
     <h1>Meddelanden</h1>
+    <div class="search-bar">
+      <span class="search-icon">&#128269;</span>
+      <span class="search-placeholder">Sok</span>
+    </div>
   </div>
 
   {#if previews.length === 0}
@@ -66,8 +70,8 @@
   }
 
   .header {
-    padding: 8px 20px 10px;
-    background: var(--app-bg);
+    padding: 12px 20px 10px;
+    background: #f2f2f7;
     position: sticky;
     top: 0;
     z-index: 10;
@@ -77,8 +81,27 @@
     font-size: 34px;
     font-weight: 700;
     color: #000;
-    margin: 0;
+    margin: 0 0 10px;
     letter-spacing: -0.5px;
+  }
+
+  .search-bar {
+    background: rgba(118, 118, 128, 0.12);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .search-icon {
+    font-size: 14px;
+    opacity: 0.5;
+  }
+
+  .search-placeholder {
+    font-size: 16px;
+    color: #8e8e93;
   }
 
   .empty {
