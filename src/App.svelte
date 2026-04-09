@@ -1,0 +1,44 @@
+<script lang="ts">
+  import { getState, updateState, unlockMessage } from './lib/state/game-state.svelte';
+  import { getHistoryMessageIds } from './lib/data/messages';
+  import BootSequence from './components/boot/BootSequence.svelte';
+  import PatternLock from './components/boot/PatternLock.svelte';
+  import PhoneShell from './components/phone/PhoneShell.svelte';
+  import GameOver from './components/gameover/GameOver.svelte';
+  import IntroScreen from './components/boot/IntroScreen.svelte';
+
+  const state = getState();
+
+  function startPhone() {
+    // Unlock all history messages so conversations have context
+    for (const id of getHistoryMessageIds()) {
+      unlockMessage(id);
+    }
+    updateState({
+      phase: 'phone',
+      patternSolved: true,
+      startedAt: Date.now(),
+    });
+  }
+</script>
+
+{#if state.permanentlyLocked || state.phase === 'gameover'}
+  <GameOver />
+{:else if state.phase === 'intro'}
+  <IntroScreen onstart={() => updateState({ phase: 'boot' })} />
+{:else if state.phase === 'boot'}
+  <BootSequence oncomplete={() => updateState({ phase: 'pattern-lock' })} />
+{:else if state.phase === 'pattern-lock'}
+  <PatternLock onsolved={startPhone} />
+{:else if state.phase === 'phone'}
+  <PhoneShell />
+{/if}
+
+<style>
+  :global(#app) {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+</style>

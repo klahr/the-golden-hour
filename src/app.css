@@ -1,0 +1,64 @@
+:root {
+  --phone-bg: #000000;
+  --phone-fg: #ffffff;
+  --status-bar-height: 44px;
+  --nav-bar-height: 48px;
+  --bubble-incoming: #e5e5ea;
+  --bubble-outgoing: #007aff;
+  --bubble-incoming-text: #000000;
+  --bubble-outgoing-text: #ffffff;
+  --danger: #ff3b30;
+  --battery-green: #34c759;
+  --battery-yellow: #ffcc00;
+  --battery-red: #ff3b30;
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --app-bg: #f2f2f7;
+  --separator: rgba(60, 60, 67, 0.29);
+  --text-secondary: #8e8e93;
+  --card-bg: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-system);
+  background: var(--phone-bg);
+  color: var(--phone-fg);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.92; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

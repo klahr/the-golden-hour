@@ -1,0 +1,168 @@
+export type AppId = 'home' | 'messages' | 'gallery' | 'health' | 'settings' | 'conversation';
+export type Phase = 'intro' | 'boot' | 'pattern-lock' | 'phone' | 'gameover';
+
+export interface GameState {
+  version: number;
+  phase: Phase;
+  startedAt: number | null;
+  patternSolved: boolean;
+  currentApp: AppId;
+  currentConversation: string | null;
+  navStack: AppId[];
+  unlockedMessages: string[];
+  readMessages: string[];
+  readConversations: string[];
+  playerChoices: Record<string, string>;
+  notificationsPermission: boolean;
+  permanentlyLocked: boolean;
+}
+
+const STORAGE_KEY = 'sista-svaret-state';
+const HASH_KEY = 'sista-svaret-hash';
+
+function defaultState(): GameState {
+  return {
+    version: 1,
+    phase: 'intro',
+    startedAt: null,
+    patternSolved: false,
+    currentApp: 'home',
+    currentConversation: null,
+    navStack: ['home'],
+    unlockedMessages: [],
+    readMessages: [],
+    readConversations: [],
+    playerChoices: {},
+    notificationsPermission: false,
+    permanentlyLocked: false,
+  };
+}
+
+function simpleHash(str: string): string {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    const char = str.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash |= 0;
+  }
+  return hash.toString(36);
+}
+
+function computeHash(state: GameState): string {
+  return simpleHash(`${state.startedAt}-${state.permanentlyLocked}-sista`);
+}
+
+function loadState(): GameState {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw) as GameState;
+
+    // Anti-tamper check
+    const storedHash = localStorage.getItem(HASH_KEY);
+    if (storedHash && storedHash !== computeHash(parsed)) {
+      // State was tampered with - force game over
+      parsed.permanentlyLocked = true;
+      parsed.phase = 'gameover';
+    }
+
+    return parsed;
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState(state: GameState): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(HASH_KEY, computeHash(state));
+  } catch {
+    // localStorage full or unavailable
+  }
+}
+
+// Get speed multiplier from URL for dev/testing
+function getSpeedMultiplier(): number {
+  if (typeof window === 'undefined') return 1;
+  const params = new URLSearchParams(window.location.search);
+  const speed = params.get('speed');
+  return speed ? Math.max(1, parseInt(speed, 10) || 1) : 1;
+}
+
+export const speedMultiplier = getSpeedMultiplier();
+
+let state = $state<GameState>(loadState());
+let saveTimeout: ReturnType<typeof setTimeout> | null = null;
+
+function debouncedSave() {
+  if (saveTimeout) clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(() => saveState(state), 300);
+}
+
+export function getState(): GameState {
+  return state;
+}
+
+export function updateState(updates: Partial<GameState>): void {
+  Object.assign(state, updates);
+  debouncedSave();
+}
+
+export function navigateTo(app: AppId, conversationId?: string): void {
+  state.navStack = [...state.navStack, app];
+  state.currentApp = app;
+  if (conversationId !== undefined) {
+    state.currentConversation = conversationId;
+  }
+  debouncedSave();
+}
+
+export function navigateBack(): void {
+  if (state.navStack.length <= 1) return;
+  state.navStack = state.navStack.slice(0, -1);
+  state.currentApp = state.navStack[state.navStack.length - 1];
+  if (state.currentApp !== 'conversation') {
+    state.currentConversation = null;
+  }
+  debouncedSave();
+}
+
+export function navigateHome(): void {
+  state.navStack = ['home'];
+  state.currentApp = 'home';
+  state.currentConversation = null;
+  debouncedSave();
+}
+
+export function markMessageRead(id: string): void {
+  if (!state.readMessages.includes(id)) {
+    state.readMessages = [...state.readMessages, id];
+    debouncedSave();
+  }
+}
+
+export function markConversationRead(conversationId: string): void {
+  if (!state.readConversations.includes(conversationId)) {
+    state.readConversations = [...state.readConversations, conversationId];
+    debouncedSave();
+  }
+}
+
+export function unlockMessage(id: string): void {
+  if (!state.unlockedMessages.includes(id)) {
+    state.unlockedMessages = [...state.unlockedMessages, id];
+    debouncedSave();
+  }
+}
+
+export function triggerGameOver(): void {
+  state.phase = 'gameover';
+  state.permanentlyLocked = true;
+  saveState(state); // Immediate save, no debounce
+}
+
+export function resetGame(): void {
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(HASH_KEY);
+  Object.assign(state, defaultState());
+}
