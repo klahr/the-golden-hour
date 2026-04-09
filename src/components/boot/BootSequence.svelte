@@ -10,9 +10,9 @@
 
   $effect(() => {
     const timers = [
-      setTimeout(() => { step = 1; vibrateShort(); }, 800),
-      setTimeout(() => step = 2, 2500),
-      setTimeout(() => { step = 3; oncomplete(); }, 5000),
+      setTimeout(() => { step = 1; vibrateShort(); }, 1200),
+      setTimeout(() => step = 2, 3500),
+      setTimeout(() => { step = 3; oncomplete(); }, 8000),
     ];
     return () => timers.forEach(clearTimeout);
   });
@@ -98,7 +98,7 @@
     height: 100%;
     background: #fff;
     border-radius: 1px;
-    animation: loading 2.5s ease-in-out forwards;
+    animation: loading 4.5s ease-in-out forwards;
   }
 
   @keyframes loading {

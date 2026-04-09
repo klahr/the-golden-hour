@@ -2,6 +2,7 @@ export interface Contact {
   id: string;
   name: string;
   emoji: string;
+  photo?: string;
   relation: string;
 }
 
@@ -10,18 +11,21 @@ export const contacts: Record<string, Contact> = {
     id: 'mamma',
     name: 'Mamma',
     emoji: '\u2764\ufe0f',
+    photo: '/photos/mamma.jpg',
     relation: 'Mamma',
   },
   erik: {
     id: 'erik',
     name: 'Erik',
     emoji: '\ud83d\udc66',
+    photo: '/photos/erik.jpg',
     relation: 'Lillebror',
   },
   sara: {
     id: 'sara',
     name: 'Sara B.',
     emoji: '\ud83d\udc69',
+    photo: '/photos/sara.jpg',
     relation: 'Basta kompis',
   },
   sjukhuset: {
@@ -34,6 +38,7 @@ export const contacts: Record<string, Contact> = {
     id: 'pappa',
     name: 'Pappa',
     emoji: '\ud83d\udc68',
+    photo: '/photos/pappa.jpg',
     relation: 'Pappa',
   },
   okand: {

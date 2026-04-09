@@ -32,7 +32,16 @@
           class:unread={isUnread}
           onclick={() => openConversation(preview.conversationId)}
         >
-          <div class="avatar">{contact.emoji}</div>
+          {#if isUnread}
+            <div class="unread-dot"></div>
+          {/if}
+          <div class="avatar">
+            {#if contact.photo}
+              <img src={contact.photo} alt={contact.name} />
+            {:else}
+              {contact.emoji}
+            {/if}
+          </div>
           <div class="content">
             <div class="top-row">
               <span class="name">{contact.name}</span>
@@ -43,9 +52,6 @@
               {preview.lastMessage.content.slice(0, 60)}{preview.lastMessage.content.length > 60 ? '...' : ''}
             </p>
           </div>
-          {#if isUnread}
-            <div class="unread-dot"></div>
-          {/if}
         </button>
       {/each}
     </div>
@@ -60,7 +66,7 @@
   }
 
   .header {
-    padding: 12px 16px 8px;
+    padding: 8px 20px 10px;
     background: var(--app-bg);
     position: sticky;
     top: 0;
@@ -68,10 +74,11 @@
   }
 
   h1 {
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 700;
     color: #000;
     margin: 0;
+    letter-spacing: -0.5px;
   }
 
   .empty {
@@ -80,6 +87,7 @@
     justify-content: center;
     height: 200px;
     color: var(--text-secondary);
+    font-size: 15px;
   }
 
   .conversations {
@@ -90,7 +98,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px 16px;
+    padding: 12px 20px 12px 16px;
     background: var(--card-bg);
     border: none;
     width: 100%;
@@ -98,7 +106,7 @@
     font-family: var(--font-system);
     text-align: left;
     border-bottom: 1px solid var(--separator);
-    transition: background 0.15s;
+    transition: background 0.1s ease;
     position: relative;
   }
 
@@ -107,23 +115,26 @@
   }
 
   .conversation-row:active {
-    background: #e5e5ea;
-  }
-
-  .conversation-row.unread {
-    background: rgba(0, 122, 255, 0.04);
+    background: #d1d1d6;
   }
 
   .avatar {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: #e5e5ea;
+    background: #e8e8ed;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 24px;
     flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .content {
@@ -135,28 +146,28 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
 
   .name {
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 17px;
+    font-weight: 400;
     color: #000;
   }
 
   .unread .name {
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .chevron {
-    font-size: 18px;
+    font-size: 20px;
     color: #c7c7cc;
     font-weight: 300;
   }
 
   .preview-text {
-    font-size: 14px;
-    color: #8e8e93;
+    font-size: 15px;
+    color: var(--text-secondary);
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -165,14 +176,14 @@
   }
 
   .unread .preview-text {
-    color: #555;
+    color: #3c3c43;
   }
 
   .unread-dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--bubble-outgoing);
+    background: var(--accent);
     flex-shrink: 0;
   }
 </style>

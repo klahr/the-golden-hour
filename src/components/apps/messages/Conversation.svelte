@@ -15,14 +15,12 @@
   let messagesEnd: HTMLDivElement;
 
   $effect(() => {
-    // Mark all messages as read when viewing
     for (const msg of messages) {
       markMessageRead(msg.id);
     }
   });
 
   $effect(() => {
-    // Scroll to bottom when new messages arrive
     if (messagesEnd && messages.length) {
       messagesEnd.scrollIntoView({ behavior: 'smooth' });
     }
@@ -30,12 +28,10 @@
 
   function handleSend() {
     if (!inputText.trim()) return;
-    // The send button "fails" most of the time
     if (Math.random() < 0.85) {
       sendFailed = true;
       setTimeout(() => sendFailed = false, 2000);
     } else {
-      // Rarely, it "sends" but the message is corrupted
       sendFailed = true;
       setTimeout(() => sendFailed = false, 2000);
     }
@@ -55,7 +51,13 @@
 
 <div class="conversation">
   <div class="conv-header">
-    <div class="contact-avatar">{contact.emoji}</div>
+    <div class="contact-avatar">
+      {#if contact.photo}
+        <img src={contact.photo} alt={contact.name} />
+      {:else}
+        {contact.emoji}
+      {/if}
+    </div>
     <div class="contact-info">
       <div class="contact-name">{contact.name}</div>
       <div class="contact-relation">{contact.relation}</div>
@@ -70,7 +72,7 @@
   </div>
 
   {#if sendFailed}
-    <div class="send-error">Meddelandet kunde inte skickas. Forsok igen.</div>
+    <div class="send-error">Meddelandet kunde inte skickas</div>
   {/if}
 
   <div class="input-area">
@@ -80,7 +82,7 @@
     </div>
     <button class="send-btn" onclick={handleSend} disabled={!inputText.trim()} aria-label="Skicka meddelande">
       <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/>
       </svg>
     </button>
   </div>
@@ -100,9 +102,9 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 16px;
-    background: #f8f8f8;
-    border-bottom: 1px solid var(--separator);
+    padding: 10px 16px;
+    background: #f9f9f9;
+    border-bottom: 0.5px solid var(--separator);
     flex-shrink: 0;
   }
 
@@ -110,17 +112,26 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: #e5e5ea;
+    background: #e8e8ed;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .contact-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .contact-name {
     font-size: 16px;
     font-weight: 600;
     color: #000;
+    letter-spacing: -0.2px;
   }
 
   .contact-relation {
@@ -134,15 +145,16 @@
     padding: 12px 16px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     background: #fff;
   }
 
   .send-error {
     padding: 6px 16px;
-    background: rgba(255, 59, 48, 0.1);
+    background: rgba(255, 59, 48, 0.08);
     color: var(--danger);
-    font-size: 12px;
+    font-size: 13px;
+    font-weight: 500;
     text-align: center;
     flex-shrink: 0;
   }
@@ -152,8 +164,8 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    background: #f8f8f8;
-    border-top: 1px solid var(--separator);
+    background: #f9f9f9;
+    border-top: 0.5px solid var(--separator);
     flex-shrink: 0;
   }
 
@@ -161,9 +173,9 @@
     flex: 1;
     min-height: 36px;
     background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 18px;
-    padding: 6px 14px;
+    border: 1px solid #c8c8cd;
+    border-radius: 20px;
+    padding: 7px 14px;
     font-size: 16px;
     color: #000;
     display: flex;
@@ -177,7 +189,7 @@
 
   .cursor {
     animation: blink 1s steps(1) infinite;
-    color: var(--bubble-outgoing);
+    color: var(--accent);
     font-weight: 300;
   }
 
@@ -187,27 +199,27 @@
   }
 
   .send-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     border: none;
-    background: var(--bubble-outgoing);
+    background: var(--accent);
     color: #fff;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: opacity 0.2s;
+    transition: opacity 0.15s ease;
   }
 
   .send-btn:disabled {
-    opacity: 0.3;
+    opacity: 0.25;
     cursor: default;
   }
 
   .send-btn svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
   }
 </style>

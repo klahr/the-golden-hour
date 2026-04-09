@@ -68,7 +68,7 @@
   {#each rows as row, rowIndex}
     <div class="key-row">
       {#if rowIndex === 2}
-        <button class="key shift" class:active={shiftActive} onclick={() => shiftActive = !shiftActive}>
+        <button class="key func" class:active={shiftActive} onclick={() => shiftActive = !shiftActive}>
           &#8679;
         </button>
       {/if}
@@ -82,7 +82,7 @@
         </button>
       {/each}
       {#if rowIndex === 2}
-        <button class="key backspace" onclick={pressBackspace}>
+        <button class="key func" onclick={pressBackspace}>
           &#9003;
         </button>
       {/if}
@@ -96,10 +96,10 @@
 
 <style>
   .keyboard {
-    background: #d1d3d9;
-    padding: 6px 4px;
+    background: #cfd1d6;
+    padding: 8px 3px 6px;
     flex-shrink: 0;
-    transition: transform 0.1s;
+    transition: transform 0.08s ease;
   }
 
   .keyboard.jitter {
@@ -109,8 +109,8 @@
   .key-row {
     display: flex;
     justify-content: center;
-    gap: 4px;
-    margin-bottom: 6px;
+    gap: 5px;
+    margin-bottom: 8px;
   }
 
   .key-row.bottom {
@@ -119,63 +119,62 @@
   }
 
   .key {
-    height: 42px;
-    min-width: 30px;
+    height: 43px;
+    min-width: 28px;
     flex: 1;
-    max-width: 36px;
+    max-width: 34px;
     border: none;
-    border-radius: 6px;
+    border-radius: 5px;
     background: #fff;
     color: #000;
-    font-size: 18px;
+    font-size: 22px;
+    font-weight: 400;
     font-family: var(--font-system);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-    transition: background 0.1s;
+    box-shadow: 0 1px 0 #898a8d;
+    transition: background 0.08s ease;
+    letter-spacing: -0.3px;
   }
 
   .key:active {
-    background: #bbb;
-    transform: scale(1.15);
+    background: #b8b9bc;
   }
 
-  .key.shift {
+  .key.func {
     max-width: 44px;
-    font-size: 20px;
+    font-size: 18px;
     background: #adb0b8;
-    color: #000;
+    box-shadow: 0 1px 0 #868789;
   }
 
-  .key.shift.active {
+  .key.func.active {
     background: #fff;
-  }
-
-  .key.backspace {
-    max-width: 44px;
-    font-size: 20px;
-    background: #adb0b8;
+    box-shadow: 0 1px 0 #898a8d;
   }
 
   .key.space {
     flex: 3;
     max-width: none;
-    font-size: 14px;
-    color: #666;
+    font-size: 15px;
+    color: #000;
+    letter-spacing: 0;
   }
 
   .key.send-key {
     flex: 1;
     max-width: none;
-    background: var(--bubble-outgoing);
+    background: var(--accent);
     color: #fff;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
+    box-shadow: 0 1px 0 #005ecb;
+    letter-spacing: 0;
   }
 
   .key.glitch-flash {
-    background: rgba(255, 59, 48, 0.3);
+    background: rgba(255, 59, 48, 0.25);
   }
 </style>

@@ -29,18 +29,18 @@
     <div class="notch"></div>
   </div>
   <div class="right">
-    <svg class="signal" viewBox="0 0 20 14" fill="currentColor">
-      <rect x="0" y="10" width="3" height="4" fill="#fff"/>
-      <rect x="5" y="7" width="3" height="7" fill="#fff"/>
-      <rect x="10" y="4" width="3" height="10" fill="#555"/>
-      <rect x="15" y="0" width="3" height="14" fill="#555"/>
-    </svg>
+    <div class="signal">
+      <div class="bar" style:height="4px"></div>
+      <div class="bar" style:height="7px"></div>
+      <div class="bar inactive" style:height="10px"></div>
+      <div class="bar inactive" style:height="13px"></div>
+    </div>
     <span class="carrier">Telia</span>
     <div class="battery-wrapper">
       <div class="battery-shell">
         <div class="battery-fill" style:width="{battery}%" style:background={batteryColor}></div>
       </div>
-      <span class="battery-text" style:color={batteryColor}>{battery}%</span>
+      <span class="battery-text">{battery}%</span>
     </div>
   </div>
 </div>
@@ -51,7 +51,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 16px;
+    padding: 0 20px;
     background: #000;
     color: #fff;
     font-size: 14px;
@@ -77,27 +77,40 @@
   }
 
   .notch {
-    width: 120px;
-    height: 28px;
+    width: 126px;
+    height: 34px;
     background: #000;
-    border-radius: 0 0 18px 18px;
+    border-radius: 0 0 20px 20px;
   }
 
   .time {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
   }
 
   .signal {
-    width: 18px;
-    height: 14px;
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5px;
+    height: 13px;
+  }
+
+  .bar {
+    width: 3px;
+    border-radius: 1px;
+    background: #fff;
+  }
+
+  .bar.inactive {
+    background: rgba(255, 255, 255, 0.3);
   }
 
   .carrier {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
-    color: #999;
+    color: rgba(255, 255, 255, 0.5);
   }
 
   .battery-wrapper {
@@ -107,35 +120,37 @@
   }
 
   .battery-shell {
-    width: 24px;
-    height: 11px;
-    border: 1px solid #666;
-    border-radius: 2px;
-    padding: 1px;
+    width: 25px;
+    height: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 3px;
+    padding: 1.5px;
     position: relative;
   }
 
   .battery-shell::after {
     content: '';
     position: absolute;
-    right: -3px;
-    top: 2px;
+    right: -4px;
+    top: 2.5px;
     width: 2px;
     height: 5px;
-    background: #666;
+    background: rgba(255, 255, 255, 0.4);
     border-radius: 0 1px 1px 0;
   }
 
   .battery-fill {
     height: 100%;
     border-radius: 1px;
-    transition: width 1s linear, background 1s linear;
+    transition: width 1s linear, background 1s ease;
   }
 
   .battery-text {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     min-width: 28px;
     text-align: right;
+    color: rgba(255, 255, 255, 0.5);
+    font-variant-numeric: tabular-nums;
   }
 </style>

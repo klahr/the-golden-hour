@@ -35,36 +35,45 @@
 {#if event && visible}
   {@const contact = getContact(event.contactId)}
   <button class="banner" class:visible onclick={handleTap}>
-    <div class="banner-icon">{contact.emoji}</div>
-    <div class="banner-content">
-      <div class="banner-title">{event.notificationTitle || contact.name}</div>
-      <div class="banner-body">{event.notificationBody || event.content.slice(0, 80)}</div>
+    <div class="banner-icon">
+      {#if contact.photo}
+        <img src={contact.photo} alt={contact.name} />
+      {:else}
+        {contact.emoji}
+      {/if}
     </div>
-    <div class="banner-time">nu</div>
+    <div class="banner-content">
+      <div class="banner-header">
+        <span class="banner-title">{event.notificationTitle || contact.name}</span>
+        <span class="banner-time">nu</span>
+      </div>
+      <div class="banner-body">{event.notificationBody || event.content.slice(0, 100)}</div>
+    </div>
   </button>
 {/if}
 
 <style>
   .banner {
     position: fixed;
-    top: 50px;
+    top: 8px;
     left: 8px;
     right: 8px;
-    background: rgba(30, 30, 30, 0.95);
-    backdrop-filter: blur(20px);
-    border-radius: 14px;
-    padding: 12px 14px;
+    background: rgba(40, 40, 40, 0.85);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 16px;
+    padding: 14px;
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: 12px;
     z-index: 10000;
-    animation: slideDown 0.3s ease-out;
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
-    border: none;
+    border: 0.5px solid rgba(255, 255, 255, 0.08);
     text-align: left;
     font-family: var(--font-system);
     color: #fff;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   }
 
   .banner:not(.visible) {
@@ -72,15 +81,22 @@
   }
 
   .banner-icon {
-    font-size: 24px;
+    font-size: 22px;
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+  }
+
+  .banner-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .banner-content {
@@ -88,26 +104,33 @@
     min-width: 0;
   }
 
-  .banner-title {
-    font-size: 14px;
-    font-weight: 600;
+  .banner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 2px;
   }
 
-  .banner-body {
-    font-size: 13px;
-    color: #ccc;
-    line-height: 1.3;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .banner-title {
+    font-size: 15px;
+    font-weight: 600;
   }
 
   .banner-time {
-    font-size: 12px;
-    color: #888;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
     flex-shrink: 0;
+  }
+
+  .banner-body {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   @keyframes slideDown {

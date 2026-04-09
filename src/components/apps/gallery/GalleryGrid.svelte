@@ -1,110 +1,101 @@
 <script lang="ts">
   import { galleryPhotos } from '../../../lib/data/gallery-meta';
 
-  let selectedPhoto = $state<string | null>(null);
+  let selectedId = $state<string | null>(null);
+
+  function select(id: string) {
+    selectedId = selectedId === id ? null : id;
+  }
 </script>
 
-<div class="gallery">
-  <div class="header">
-    <h1>Galleri</h1>
+{#if selectedId}
+  {@const photo = galleryPhotos.find(p => p.id === selectedId)!}
+  <button class="fullscreen" onclick={() => selectedId = null}>
+    {#if photo.photo}
+      <img src={photo.photo} alt="" />
+    {:else}
+      <span class="full-emoji">{photo.emoji}</span>
+    {/if}
+  </button>
+{:else}
+  <div class="gallery">
+    <div class="grid">
+      {#each galleryPhotos as photo}
+        <button class="cell" onclick={() => select(photo.id)}>
+          {#if photo.photo}
+            <img src={photo.photo} alt="" />
+          {:else}
+            <span class="emoji">{photo.emoji}</span>
+          {/if}
+        </button>
+      {/each}
+    </div>
   </div>
-
-  <div class="grid">
-    {#each galleryPhotos as photo}
-      <button
-        class="photo-card"
-        class:selected={selectedPhoto === photo.id}
-        onclick={() => selectedPhoto = selectedPhoto === photo.id ? null : photo.id}
-      >
-        <div class="photo-emoji">{photo.emoji}</div>
-        {#if selectedPhoto === photo.id}
-          <div class="photo-detail">
-            <p class="description">{photo.description}</p>
-            <p class="date">{photo.timestamp}</p>
-          </div>
-        {/if}
-      </button>
-    {/each}
-  </div>
-</div>
+{/if}
 
 <style>
   .gallery {
     height: 100%;
     overflow-y: auto;
-    background: var(--app-bg);
-  }
-
-  .header {
-    padding: 12px 16px 8px;
-    position: sticky;
-    top: 0;
-    background: var(--app-bg);
-    z-index: 10;
-  }
-
-  h1 {
-    font-size: 32px;
-    font-weight: 700;
-    color: #000;
-    margin: 0;
+    background: #000;
   }
 
   .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2px;
-    padding: 8px 2px;
   }
 
-  .photo-card {
+  .cell {
     aspect-ratio: 1;
-    background: var(--card-bg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    background: #1c1c1e;
     border: none;
     cursor: pointer;
-    font-family: var(--font-system);
-    transition: all 0.2s;
+    padding: 0;
     position: relative;
     overflow: hidden;
   }
 
-  .photo-card.selected {
-    grid-column: span 3;
-    aspect-ratio: auto;
-    padding: 20px;
+  .cell:active {
+    opacity: 0.7;
+  }
+
+  .cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .emoji {
+    font-size: 36px;
+  }
+
+  .cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fullscreen {
+    width: 100%;
+    height: 100%;
     background: #000;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
   }
 
-  .photo-emoji {
-    font-size: 40px;
+  .fullscreen img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
   }
 
-  .selected .photo-emoji {
-    font-size: 64px;
-    margin-bottom: 16px;
-  }
-
-  .photo-detail {
-    text-align: center;
-  }
-
-  .description {
-    font-size: 14px;
-    color: #fff;
-    margin: 0 0 4px;
-  }
-
-  .date {
-    font-size: 12px;
-    color: #888;
-    margin: 0;
-  }
-
-  .photo-card:active:not(.selected) {
-    transform: scale(0.95);
+  .full-emoji {
+    font-size: 80px;
   }
 </style>

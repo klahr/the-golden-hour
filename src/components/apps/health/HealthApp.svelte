@@ -53,7 +53,7 @@
   }
 
   .header {
-    padding: 12px 16px 8px;
+    padding: 8px 20px 10px;
     position: sticky;
     top: 0;
     background: var(--app-bg);
@@ -61,10 +61,11 @@
   }
 
   h1 {
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 700;
     color: #000;
     margin: 0;
+    letter-spacing: -0.5px;
   }
 
   .patient-card {

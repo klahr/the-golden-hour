@@ -3,21 +3,23 @@ export interface GalleryPhoto {
   description: string;
   timestamp: string;
   emoji: string;
+  photo?: string;
 }
 
-// Since we can't ship actual images, we'll render emoji-based "polaroid" cards
 export const galleryPhotos: GalleryPhoto[] = [
   {
     id: 'photo-001',
     description: 'Erik pa sin 10-arsfest',
     timestamp: '2025-09-15',
     emoji: '\ud83c\udf82',
+    photo: '/photos/erik.jpg',
   },
   {
     id: 'photo-002',
     description: 'Erik och jag pa stranden i somras',
     timestamp: '2025-07-20',
     emoji: '\ud83c\udfd6\ufe0f',
+    photo: '/photos/beach.jpg',
   },
   {
     id: 'photo-003',
@@ -33,26 +35,30 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
   {
     id: 'photo-005',
-    description: 'Erik pa sjukhuset - forsta dagen',
-    timestamp: '2025-11-14',
-    emoji: '\ud83c\udfe5',
-  },
-  {
-    id: 'photo-006',
     description: 'Erik visar sina Lego-byggen',
     timestamp: '2025-10-03',
     emoji: '\ud83e\uddf1',
+    photo: '/photos/lego.jpg',
   },
   {
-    id: 'photo-007',
+    id: 'photo-006',
     description: 'Solnedgang fran sjukhusfonster',
     timestamp: '2025-12-01',
     emoji: '\ud83c\udf05',
+    photo: '/photos/sunset.jpg',
+  },
+  {
+    id: 'photo-007',
+    description: 'Jag och Sara',
+    timestamp: '2025-11-20',
+    emoji: '\ud83d\udc69',
+    photo: '/photos/sara.jpg',
   },
   {
     id: 'photo-008',
-    description: 'Minneslappar pa kylskapsdorr',
-    timestamp: '2026-01-02',
-    emoji: '\ud83d\udcdd',
+    description: 'Pappa',
+    timestamp: '2025-08-14',
+    emoji: '\ud83d\udc68',
+    photo: '/photos/pappa.jpg',
   },
 ];

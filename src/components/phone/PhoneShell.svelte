@@ -155,5 +155,11 @@
     flex: 1;
     overflow: hidden;
     position: relative;
+    animation: appFadeIn 0.15s ease;
+  }
+
+  @keyframes appFadeIn {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
   }
 </style>

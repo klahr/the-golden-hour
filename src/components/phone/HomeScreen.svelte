@@ -5,10 +5,13 @@
 
   const state = getState();
 
-  // The Health app unlocks when the first health-related message arrives (msg-015, ~9h)
-  const HEALTH_UNLOCK_MSG = 'msg-015';
+  const HEALTH_UNLOCK_MSG = 'msg-008';
 
   let healthUnlocked = $derived(state.unlockedMessages.includes(HEALTH_UNLOCK_MSG));
+
+  let unreadCount = $derived(
+    state.unlockedMessages.filter(id => id.startsWith('msg-') && !state.readMessages.includes(id)).length
+  );
 
   interface AppIcon {
     id: string;
@@ -51,8 +54,8 @@
           {#if isLocked(app.appId)}
             <div class="lock-badge">&#128274;</div>
           {/if}
-          {#if app.id === 'messages' && state.unlockedMessages.length > state.readMessages.length}
-            <div class="badge">{state.unlockedMessages.length - state.readMessages.length}</div>
+          {#if app.id === 'messages' && unreadCount > 0}
+            <div class="badge">{unreadCount}</div>
           {/if}
         </div>
         <span class="label">{app.label}</span>
@@ -63,9 +66,10 @@
 
 <style>
   .home-screen {
-    flex: 1;
+    width: 100%;
+    height: 100%;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     position: relative;
     overflow: hidden;
@@ -74,16 +78,16 @@
   .wallpaper {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2a 50%, #0a1a2a 100%);
+    background: url('/photos/wallpaper.jpg') center bottom / cover no-repeat;
   }
 
   .app-grid {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px 16px;
-    padding: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 20px;
+    padding: 20px 28px 32px;
     width: 100%;
     max-width: 360px;
   }
@@ -92,38 +96,42 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     background: none;
     border: none;
     cursor: pointer;
     padding: 4px;
     color: #fff;
     font-family: var(--font-system);
-    transition: transform 0.15s;
+    transition: transform 0.12s ease;
   }
 
   .app-icon:active {
-    transform: scale(0.9);
+    transform: scale(0.88);
   }
 
   .icon-circle {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(10px);
+    width: 62px;
+    height: 62px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
   .emoji {
     font-size: 28px;
+    line-height: 1;
   }
 
   .app-icon.locked {
-    opacity: 0.45;
+    opacity: 0.35;
     cursor: default;
   }
 
@@ -140,39 +148,42 @@
 
   .lock-badge {
     position: absolute;
-    bottom: -2px;
-    right: -2px;
-    font-size: 12px;
+    bottom: -3px;
+    right: -3px;
+    font-size: 11px;
     width: 20px;
     height: 20px;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.7);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .badge {
     position: absolute;
-    top: -4px;
-    right: -4px;
+    top: -5px;
+    right: -5px;
     background: var(--danger);
     color: #fff;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    min-width: 18px;
-    height: 18px;
-    border-radius: 9px;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 4px;
+    padding: 0 5px;
+    box-shadow: 0 1px 4px rgba(255, 59, 48, 0.4);
   }
 
   .label {
     font-size: 11px;
-    font-weight: 400;
+    font-weight: 500;
     opacity: 0.9;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    letter-spacing: -0.1px;
   }
 </style>
