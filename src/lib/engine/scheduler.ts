@@ -1,6 +1,7 @@
 import { timelineEvents, type TimelineEvent } from '../data/messages';
-import { getState, unlockMessage, triggerGameOver, speedMultiplier } from '../state/game-state.svelte';
-import { vibrate } from './haptics';
+import { getState, unlockMessage, markConversationUnread, triggerGameOver, speedMultiplier } from '../state/game-state.svelte';
+import { contacts } from '../data/contacts';
+import { vibrateNotification, vibrateCall, vibrateUrgent } from './haptics';
 
 type EventCallback = (event: TimelineEvent) => void;
 
@@ -14,27 +15,49 @@ export function onTimelineEvent(callback: EventCallback): () => void {
   };
 }
 
+function getNotificationTitle(event: TimelineEvent): string {
+  if (event.notificationTitle) return event.notificationTitle;
+  if (event.type === 'missed-call') return 'Missat samtal';
+  const contact = contacts[event.contactId];
+  return contact ? contact.name : event.contactId;
+}
+
+function getNotificationBody(event: TimelineEvent): string {
+  if (event.notificationBody) return event.notificationBody;
+  return event.content.slice(0, 120);
+}
+
 function fireEvent(event: TimelineEvent): void {
   unlockMessage(event.id);
+  markConversationUnread(event.conversationId);
 
   if (event.type === 'system' && event.id === 'msg-032') {
     triggerGameOver();
   }
 
-  vibrate([50, 30, 50]);
+  // Vibrate based on message urgency
+  if (event.type === 'missed-call') {
+    vibrateCall();
+  } else if (event.contactId === 'sjukhuset' || event.content.includes('KRITISKT') || event.content.includes('SVARA')) {
+    vibrateUrgent();
+  } else {
+    vibrateNotification();
+  }
 
   for (const listener of listeners) {
     listener(event);
   }
 
-  // Web Notification
-  if (event.isNotification && Notification.permission === 'granted') {
+  // Browser notification for every incoming message (not outgoing/system)
+  if (event.type !== 'system' && !event.isOutgoing && 'Notification' in window && Notification.permission === 'granted') {
     try {
-      new Notification(event.notificationTitle || 'Sista Svaret', {
-        body: event.notificationBody || event.content.slice(0, 100),
+      const options: NotificationOptions & { renotify?: boolean } = {
+        body: getNotificationBody(event),
         icon: '/icons/icon-192.png',
         tag: event.id,
-      });
+        renotify: true,
+      };
+      new Notification(getNotificationTitle(event), options);
     } catch {
       // Notification API not available
     }

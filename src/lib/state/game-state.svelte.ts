@@ -155,6 +155,13 @@ export function unlockMessage(id: string): void {
   }
 }
 
+export function markConversationUnread(conversationId: string): void {
+  if (state.readConversations.includes(conversationId)) {
+    state.readConversations = state.readConversations.filter(id => id !== conversationId);
+    debouncedSave();
+  }
+}
+
 export function triggerGameOver(): void {
   state.phase = 'gameover';
   state.permanentlyLocked = true;
