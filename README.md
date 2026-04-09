@@ -31,6 +31,6 @@ npm run dev
 
 ## Licens
 
-Källkod: MIT
+Källkod: [GPL-3.0](LICENSE)
 
 Foton: [Pexels](https://www.pexels.com) (fri licens) och [Unsplash](https://unsplash.com) (Unsplash License)
