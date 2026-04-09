@@ -1,6 +1,7 @@
 <script lang="ts">
   import { getContact } from '../../lib/data/contacts';
   import type { TimelineEvent } from '../../lib/data/messages';
+  import { resolveContent } from '../../lib/engine/clock.svelte';
 
   interface Props {
     event: TimelineEvent | null;
@@ -47,7 +48,7 @@
         <span class="banner-title">{event.notificationTitle || contact.name}</span>
         <span class="banner-time">nu</span>
       </div>
-      <div class="banner-body">{event.notificationBody || event.content.slice(0, 100)}</div>
+      <div class="banner-body">{resolveContent(event.notificationBody || event.content).slice(0, 100)}</div>
     </div>
   </button>
 {/if}

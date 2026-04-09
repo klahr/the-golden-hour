@@ -1,5 +1,6 @@
 <script lang="ts">
   import { notes } from '../../../lib/data/notes';
+  import { resolveContent } from '../../../lib/engine/clock.svelte';
 
   let expandedId: string | null = $state(null);
 
@@ -26,9 +27,9 @@
             <span class="note-time">{note.timestamp}</span>
           </div>
           {#if expandedId === note.id}
-            <pre class="note-content">{note.content}</pre>
+            <pre class="note-content">{resolveContent(note.content)}</pre>
           {:else}
-            <p class="note-preview">{note.content.slice(0, 80)}...</p>
+            <p class="note-preview">{resolveContent(note.content).slice(0, 80)}...</p>
           {/if}
         </div>
       </button>

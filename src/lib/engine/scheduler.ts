@@ -1,5 +1,6 @@
 import { timelineEvents, type TimelineEvent } from '../data/messages';
 import { getState, unlockMessage, markConversationUnread, markTimelineComplete, speedMultiplier } from '../state/game-state.svelte';
+import { scaledOffsetMs, resolveContent } from './clock.svelte';
 import { contacts } from '../data/contacts';
 import { vibrateNotification, vibrateCall, vibrateUrgent } from './haptics';
 
@@ -23,8 +24,8 @@ function getNotificationTitle(event: TimelineEvent): string {
 }
 
 function getNotificationBody(event: TimelineEvent): string {
-  if (event.notificationBody) return event.notificationBody;
-  return event.content.slice(0, 120);
+  if (event.notificationBody) return resolveContent(event.notificationBody);
+  return resolveContent(event.content).slice(0, 120);
 }
 
 function fireEvent(event: TimelineEvent): void {
@@ -76,7 +77,7 @@ export function reconcileAndSchedule(): void {
   const elapsedMs = (now - state.startedAt) * speedMultiplier;
 
   for (const event of timelineEvents) {
-    const eventMs = event.offsetMinutes * 60 * 1000;
+    const eventMs = scaledOffsetMs(event.offsetMinutes);
 
     if (elapsedMs >= eventMs) {
       // Event should have already fired - unlock it silently

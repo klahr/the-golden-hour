@@ -2,7 +2,7 @@
   import { getState, navigateTo, markConversationRead } from '../../../lib/state/game-state.svelte';
   import { getConversationPreviews } from '../../../lib/data/messages';
   import { getContact } from '../../../lib/data/contacts';
-  import { formatListTimestamp } from '../../../lib/engine/clock.svelte';
+  import { formatListTimestamp, resolveContent } from '../../../lib/engine/clock.svelte';
 
   const state = getState();
 
@@ -57,7 +57,7 @@
             </div>
             <p class="preview-text">
               {preview.lastMessage.type === 'missed-call' ? '\ud83d\udcde ' : ''}
-              {preview.lastMessage.content.slice(0, 60)}{preview.lastMessage.content.length > 60 ? '...' : ''}
+              {resolveContent(preview.lastMessage.content).slice(0, 60)}{preview.lastMessage.content.length > 60 ? '...' : ''}
             </p>
           </div>
         </button>

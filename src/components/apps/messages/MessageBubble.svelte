@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { TimelineEvent } from '../../../lib/data/messages';
-  import { formatMessageTimestamp } from '../../../lib/engine/clock.svelte';
+  import { formatMessageTimestamp, resolveContent } from '../../../lib/engine/clock.svelte';
 
   interface Props {
     message: TimelineEvent;
@@ -11,12 +11,13 @@
   let isOutgoing = $derived(!!message.isOutgoing);
   let isHistory = $derived(!!message.isHistory);
   let timestamp = $derived(formatMessageTimestamp(message.offsetMinutes));
+  let content = $derived(resolveContent(message.content));
 </script>
 
 {#if isMissedCall}
   <div class="missed-call">
     <span class="call-icon">&#128222;</span>
-    <span>{message.content}</span>
+    <span>{content}</span>
     <span class="timestamp missed-call-time">{timestamp}</span>
   </div>
 {:else}
@@ -25,8 +26,8 @@
       {#if message.image}
         <img class="bubble-image" src={message.image} alt="" />
       {/if}
-      {#if message.content}
-        <p class="text">{message.content}</p>
+      {#if content}
+        <p class="text">{content}</p>
       {/if}
       <span class="timestamp">{timestamp}</span>
     </div>

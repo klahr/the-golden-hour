@@ -11,6 +11,13 @@
     reconcileAndSchedule();
   }
 
+  let showResetConfirm = $state(false);
+
+  function handleReset() {
+    showResetConfirm = false;
+    resetGame();
+  }
+
   let battery = $state(100);
 
   $effect(() => {
@@ -90,10 +97,24 @@
         <button class="debug-btn" onclick={skipFiveMinutes}>Hoppa 5 minuter</button>
       </div>
       <div class="btn-wrap">
-        <button class="reset-btn" onclick={resetGame}>Aterstall spelet</button>
+        <button class="reset-btn" onclick={() => showResetConfirm = true}>Fabriksåterställning</button>
       </div>
     </div>
   </div>
+
+  {#if showResetConfirm}
+    <div class="confirm-overlay" onclick={() => showResetConfirm = false}>
+      <!-- svelte-ignore a11y_no_static_element_interactions -->
+      <div class="confirm-dialog" onclick={(e) => e.stopPropagation()}>
+        <div class="confirm-title">Fabriksåterställning</div>
+        <div class="confirm-body">All data kommer att raderas. Detta går inte att ångra.</div>
+        <div class="confirm-buttons">
+          <button class="confirm-cancel" onclick={() => showResetConfirm = false}>Avbryt</button>
+          <button class="confirm-delete" onclick={handleReset}>Radera allt</button>
+        </div>
+      </div>
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -217,5 +238,76 @@
   .debug-btn:active,
   .reset-btn:active {
     opacity: 0.8;
+  }
+
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .confirm-dialog {
+    background: #fff;
+    border-radius: 14px;
+    width: 270px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  .confirm-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #000;
+    padding: 20px 16px 4px;
+  }
+
+  .confirm-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 4px 16px 20px;
+    line-height: 1.4;
+  }
+
+  .confirm-buttons {
+    display: flex;
+    border-top: 0.5px solid var(--separator);
+  }
+
+  .confirm-cancel,
+  .confirm-delete {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: none;
+    font-size: 17px;
+    font-family: var(--font-system);
+    cursor: pointer;
+  }
+
+  .confirm-cancel {
+    color: #007aff;
+    font-weight: 400;
+    border-right: 0.5px solid var(--separator);
+  }
+
+  .confirm-delete {
+    color: #ff3b30;
+    font-weight: 600;
+  }
+
+  .confirm-cancel:active,
+  .confirm-delete:active {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 </style>

@@ -71,7 +71,13 @@
 
   <div class="call-content">
     <div class="caller-info">
-      <div class="caller-avatar">{contact.emoji}</div>
+      <div class="caller-avatar">
+        {#if contact.photo}
+          <img src={contact.photo} alt={contact.name} />
+        {:else}
+          {contact.emoji}
+        {/if}
+      </div>
       <div class="caller-name">{contact.name}</div>
       <div class="caller-label">Inkommande samtal...</div>
     </div>
@@ -150,7 +156,14 @@
     align-items: center;
     justify-content: center;
     font-size: 44px;
+    overflow: hidden;
     animation: avatarPulse 2s ease-in-out infinite;
+  }
+
+  .caller-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   @keyframes avatarPulse {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getState, updateState, unlockMessage, triggerGameOver } from './lib/state/game-state.svelte';
+  import { getState, updateState, unlockMessage, triggerGameOver, computeSurgeryTime } from './lib/state/game-state.svelte';
   import { getHistoryMessageIds } from './lib/data/messages';
   import BootSequence from './components/boot/BootSequence.svelte';
   import PowerOffSequence from './components/boot/PowerOffSequence.svelte';
@@ -15,10 +15,12 @@
     for (const id of getHistoryMessageIds()) {
       unlockMessage(id);
     }
+    const now = Date.now();
     updateState({
       phase: 'phone',
       patternSolved: true,
-      startedAt: Date.now(),
+      startedAt: now,
+      surgeryTime: computeSurgeryTime(now),
     });
   }
 </script>

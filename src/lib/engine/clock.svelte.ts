@@ -1,6 +1,4 @@
-import { getState, speedMultiplier } from '../state/game-state.svelte';
-
-const TOTAL_DURATION_MS = 1 * 60 * 60 * 1000; // 1 hour
+import { getState, speedMultiplier, getGameDurationMs } from '../state/game-state.svelte';
 
 export function getElapsedMs(): number {
   const state = getState();
@@ -17,17 +15,18 @@ export function getElapsedHours(): number {
 }
 
 export function getRemainingMs(): number {
-  return Math.max(0, TOTAL_DURATION_MS - getElapsedMs());
+  return Math.max(0, getGameDurationMs() - getElapsedMs());
 }
 
 export function getBatteryPercent(): number {
   const elapsed = getElapsedMs();
-  return Math.max(0, Math.round(30 - (elapsed / TOTAL_DURATION_MS) * 30));
+  const duration = getGameDurationMs();
+  return Math.max(0, Math.round(30 - (elapsed / duration) * 30));
 }
 
 
 export function isGameTimeUp(): boolean {
-  return getElapsedMs() >= TOTAL_DURATION_MS;
+  return getElapsedMs() >= getGameDurationMs();
 }
 
 // Returns the simulated phone time, respecting speed multiplier
@@ -50,10 +49,17 @@ export function formatDate(): string {
   });
 }
 
+/** Convert an offsetMinutes (authored for a 60-min span) to real ms offset */
+export function scaledOffsetMs(offsetMinutes: number): number {
+  if (offsetMinutes < 0) return offsetMinutes * 60 * 1000; // history: unchanged
+  const duration = getGameDurationMs();
+  return (offsetMinutes / 60) * duration;
+}
+
 export function getMessageTimestamp(offsetMinutes: number): number {
   const state = getState();
   if (!state.startedAt) return Date.now();
-  return state.startedAt + offsetMinutes * 60 * 1000;
+  return state.startedAt + scaledOffsetMs(offsetMinutes);
 }
 
 export function formatMessageTimestamp(offsetMinutes: number): string {
@@ -91,4 +97,20 @@ export function formatListTimestamp(offsetMinutes: number): string {
   return date.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' });
 }
 
-export const TOTAL_DURATION = TOTAL_DURATION_MS;
+export function resolveContent(text: string): string {
+  return text
+    .replace(/\{surgeryTime\}/g, getSurgeryTimeFormatted())
+    .replace(/\{arrivalTime\}/g, getArrivalTimeFormatted());
+}
+
+export function getArrivalTimeFormatted(): string {
+  const state = getState();
+  if (!state.surgeryTime) return '??:??';
+  return new Date(state.surgeryTime - 45 * 60 * 1000).toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+}
+
+export function getSurgeryTimeFormatted(): string {
+  const state = getState();
+  if (!state.surgeryTime) return '??:??';
+  return new Date(state.surgeryTime).toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+}

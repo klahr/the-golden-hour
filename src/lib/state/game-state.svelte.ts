@@ -5,6 +5,7 @@ export interface GameState {
   version: number;
   phase: Phase;
   startedAt: number | null;
+  surgeryTime: number | null;
   patternSolved: boolean;
   currentApp: AppId;
   currentConversation: string | null;
@@ -26,6 +27,7 @@ function defaultState(): GameState {
     version: 1,
     phase: 'intro',
     startedAt: null,
+    surgeryTime: null,
     patternSolved: false,
     currentApp: 'home',
     currentConversation: null,
@@ -92,6 +94,25 @@ function getSpeedMultiplier(): number {
 }
 
 export const speedMultiplier = getSpeedMultiplier();
+
+export function computeSurgeryTime(startedAt: number): number {
+  const oneHourLater = startedAt + 60 * 60 * 1000;
+  const date = new Date(oneHourLater);
+  const mins = date.getMinutes();
+  const remainder = mins % 15;
+  if (remainder > 0) {
+    date.setMinutes(mins + (15 - remainder), 0, 0);
+  } else {
+    date.setSeconds(0, 0);
+  }
+  return date.getTime();
+}
+
+export function getGameDurationMs(): number {
+  const s = state;
+  if (!s.startedAt || !s.surgeryTime) return 60 * 60 * 1000;
+  return s.surgeryTime - s.startedAt;
+}
 
 let state = $state<GameState>(loadState());
 let saveTimeout: ReturnType<typeof setTimeout> | null = null;

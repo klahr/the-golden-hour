@@ -32,9 +32,9 @@ Vid sjukhuset:
 - Längst bort i korridoren till VÄNSTER
 - Fråga efter Dr. Helena Forsberg
 
-ERIKS RUM: 4127
+VINCENTS RUM: 4127
 
-Jag MÅSTE vara där senast kl 10!! 🏥`,
+Jag MÅSTE vara där senast kl {arrivalTime}!! 🏥`,
     timestamp: 'Igår kl 22:14',
     pinned: true,
   },
