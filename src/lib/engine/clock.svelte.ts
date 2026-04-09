@@ -1,6 +1,6 @@
 import { getState, speedMultiplier } from '../state/game-state.svelte';
 
-const TOTAL_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
+const TOTAL_DURATION_MS = 1 * 60 * 60 * 1000; // 1 hour
 
 export function getElapsedMs(): number {
   const state = getState();

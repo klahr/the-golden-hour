@@ -13,8 +13,8 @@
 
   {#if showText}
     <div class="message">
-      <p class="primary">Du beholl mobilen.</p>
-      <p class="primary">Han forlorade livet.</p>
+      <p class="primary">Vagbeskrivningen lag i telefonen.</p>
+      <p class="primary">Hon hittade aldrig fram.</p>
     </div>
   {/if}
 

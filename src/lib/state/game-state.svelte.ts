@@ -1,4 +1,4 @@
-export type AppId = 'home' | 'messages' | 'gallery' | 'health' | 'settings' | 'conversation';
+export type AppId = 'home' | 'messages' | 'gallery' | 'health' | 'notes' | 'settings' | 'conversation';
 export type Phase = 'intro' | 'boot' | 'pattern-lock' | 'phone' | 'gameover';
 
 export interface GameState {

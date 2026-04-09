@@ -31,7 +31,7 @@ export const healthRecords: HealthRecord[] = [
   { category: 'Donation', label: 'Typ', value: 'Njurtransplantation' },
   { category: 'Donation', label: 'Status', value: 'BRADSANDE - vantar pa donator', critical: true },
   { category: 'Patient', label: 'Tillstand', value: 'Kritiskt - organen borjar svikta', critical: true },
-  { category: 'Patient', label: 'Tid kvar', value: 'Uppskattad: <24 timmar utan transplantation', critical: true },
+  { category: 'Patient', label: 'Tid kvar', value: 'Uppskattad: <1 timme utan transplantation', critical: true },
   { category: 'Patient', label: 'GFR (njurfunktion)', value: '8 ml/min (normalt: >90)', critical: true },
   { category: 'Patient', label: 'Kalium', value: '6.8 mmol/L (farligt hogt)', critical: true },
   { category: 'Historia', label: 'Diagnosdatum', value: '2025-11-14' },

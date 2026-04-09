@@ -16,6 +16,7 @@
   import Conversation from '../apps/messages/Conversation.svelte';
   import GalleryGrid from '../apps/gallery/GalleryGrid.svelte';
   import HealthApp from '../apps/health/HealthApp.svelte';
+  import NotesApp from '../apps/notes/NotesApp.svelte';
   import SettingsApp from '../apps/settings/SettingsApp.svelte';
 
   const gameState = getState();
@@ -91,6 +92,8 @@
       <GalleryGrid />
     {:else if gameState.currentApp === 'health'}
       <HealthApp />
+    {:else if gameState.currentApp === 'notes'}
+      <NotesApp />
     {:else if gameState.currentApp === 'settings'}
       <SettingsApp />
     {:else}

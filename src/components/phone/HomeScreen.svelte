@@ -19,6 +19,7 @@
 
   const apps: AppIcon[] = [
     { id: 'messages', label: 'Meddelanden', emoji: '\ud83d\udcac', appId: 'messages' },
+    { id: 'notes', label: 'Anteckningar', emoji: '\ud83d\udcdd', appId: 'notes' },
     { id: 'gallery', label: 'Galleri', emoji: '\ud83d\uddbc\ufe0f', appId: 'gallery' },
     { id: 'health', label: 'H\u00e4lsa', emoji: '\u2764\ufe0f', appId: 'health' },
     { id: 'settings', label: 'Inst\u00e4llningar', emoji: '\u2699\ufe0f', appId: 'settings' },

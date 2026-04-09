@@ -17,7 +17,7 @@ export function onTimelineEvent(callback: EventCallback): () => void {
 function fireEvent(event: TimelineEvent): void {
   unlockMessage(event.id);
 
-  if (event.type === 'system' && event.id === 'msg-043') {
+  if (event.type === 'system' && event.id === 'msg-032') {
     triggerGameOver();
   }
 
@@ -59,7 +59,7 @@ export function reconcileAndSchedule(): void {
       // Event should have already fired - unlock it silently
       if (!state.unlockedMessages.includes(event.id)) {
         unlockMessage(event.id);
-        if (event.type === 'system' && event.id === 'msg-043') {
+        if (event.type === 'system' && event.id === 'msg-032') {
           triggerGameOver();
           return;
         }
