@@ -14,6 +14,8 @@
   let inputText: string = $state('');
   let sendFailed: boolean = $state(false);
   let messagesEnd: HTMLDivElement;
+  let messagesArea: HTMLDivElement;
+  let initialScrollDone = false;
 
   // Mark messages as read on open and keep marking as new ones arrive
   function markAllRead() {
@@ -35,8 +37,19 @@
   });
 
   $effect(() => {
-    if (messagesEnd && messages.length) {
-      messagesEnd.scrollIntoView({ behavior: 'smooth' });
+    if (!messagesEnd || !messages.length) return;
+    if (!initialScrollDone) {
+      // Scroll to bottom on first open
+      messagesEnd.scrollIntoView({ behavior: 'instant' });
+      initialScrollDone = true;
+      return;
+    }
+    // Only auto-scroll if user is already near the bottom
+    if (messagesArea) {
+      const { scrollTop, scrollHeight, clientHeight } = messagesArea;
+      if (scrollHeight - scrollTop - clientHeight < 80) {
+        messagesEnd.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   });
 
@@ -78,7 +91,7 @@
     </div>
   </div>
 
-  <div class="messages-area">
+  <div class="messages-area" bind:this={messagesArea}>
     {#each messages as msg, i}
       {#if i === 0 || new Date(getMessageTimestamp(msg.offsetMinutes)).toDateString() !== new Date(getMessageTimestamp(messages[i - 1].offsetMinutes)).toDateString()}
         <div class="date-separator">

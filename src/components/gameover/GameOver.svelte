@@ -8,6 +8,7 @@
   <div class="battery-icon">
     <svg viewBox="0 0 60 32" fill="none">
       <rect x="2" y="4" width="48" height="24" rx="3" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+      <rect x="5" y="7" width="3" height="18" rx="1" fill="#ff453a"/>
       <rect x="50" y="10" width="6" height="12" rx="2" fill="rgba(255,255,255,0.2)"/>
     </svg>
   </div>
@@ -44,7 +45,12 @@
   }
 
   .battery-icon {
-    opacity: 1;
+    animation: batteryPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes batteryPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
   }
 
   .battery-icon svg {

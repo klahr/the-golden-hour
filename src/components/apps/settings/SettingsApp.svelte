@@ -85,7 +85,7 @@
   </div>
 
   <div class="section">
-    <div class="section-label">UTVECKLARVERKTYG</div>
+    <div class="section-label">SYSTEM</div>
     <div class="card">
       {#if speedMultiplier > 1}
         <div class="setting-row">
@@ -93,9 +93,9 @@
           <span class="value">{speedMultiplier}x</span>
         </div>
       {/if}
-      <div class="btn-wrap">
+      <!-- <div class="btn-wrap">
         <button class="debug-btn" onclick={skipFiveMinutes}>Hoppa 5 minuter</button>
-      </div>
+      </div> -->
       <div class="btn-wrap">
         <button class="reset-btn" onclick={() => showResetConfirm = true}>Fabriksåterställning</button>
       </div>

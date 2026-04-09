@@ -13,17 +13,11 @@ export const notes: Note[] = [
     content: `KAROLINSKA UNIVERSITETSSJUKHUSET
 Solna
 
-Från lägenheten (Fridhemsplan):
-
-1. Gå till Fridhemsplan tunnelbana
-2. Ta GRÖNA LINJEN mot Hagsätra/Skarpnäck
-3. Byt vid Odenplan till PENDELTÅG mot Märsta
-4. Gå av vid SOLNA STATION
-5. Gå ut höger ur stationen
-6. Följ Solnavägen rakt fram (~10 min)
-7. Sväng VÄNSTER vid rondellen mot sjukhuset
-
-ELLER ta buss 507 från Odenplan direkt dit!!
+1. Ta tunnelbana GRÖNA LINJEN till St Eriksplan
+2. Gå upp mot Torsplan
+3. Ta buss 3, 5 eller 6 mot Karolinska
+4. Hoppa av vid HAGAPLAN
+5. Sjukhuset ligger rakt fram
 
 Vid sjukhuset:
 - Gå in via HUVUDENTRÉN

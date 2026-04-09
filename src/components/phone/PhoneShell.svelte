@@ -56,7 +56,7 @@
     };
   });
 
-  // Monitor for shutdown: all messages read + 5 second delay
+  // Monitor for shutdown: all messages delivered and read
   $effect(() => {
     if (!gameState.timelineComplete) return;
 
@@ -69,7 +69,7 @@
 
     if (allRead) {
       if (!shutdownTimer) {
-        shutdownTimer = setTimeout(() => startPowerOff(), 15000);
+        shutdownTimer = setTimeout(() => startPowerOff(), 3000);
       }
     } else {
       if (shutdownTimer) {
