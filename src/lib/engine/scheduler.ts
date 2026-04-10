@@ -51,16 +51,24 @@ function fireEvent(event: TimelineEvent): void {
 
   // Browser notification for every incoming message (not outgoing/system)
   if (event.type !== 'system' && !event.isOutgoing && 'Notification' in window && Notification.permission === 'granted') {
-    try {
-      const options: NotificationOptions & { renotify?: boolean } = {
-        body: getNotificationBody(event),
-        icon: '/favicon.svg',
-        tag: event.id,
-        renotify: true,
-      };
-      new Notification(getNotificationTitle(event), options);
-    } catch {
-      // Notification API not available
+    const title = getNotificationTitle(event);
+    const options: NotificationOptions & { renotify?: boolean } = {
+      body: getNotificationBody(event),
+      icon: contacts[event.contactId]?.photo ?? '/favicon.svg',
+      tag: event.id,
+      renotify: true,
+    };
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.ready.then((reg) => {
+        reg.showNotification(title, options);
+      }).catch(() => {});
+    } else {
+      try {
+        new Notification(title, options);
+      } catch {
+        // Notification API not available
+      }
     }
   }
 }
