@@ -36,14 +36,14 @@
 
 <div class="settings">
   <div class="header">
-    <h1>Installningar</h1>
+    <h1>Inställningar</h1>
   </div>
 
   <div class="section">
     <div class="section-label">BATTERI</div>
     <div class="card">
       <div class="setting-row">
-        <span class="label">Batteriniva</span>
+        <span class="label">Batterinivå</span>
         <span class="value" style:color={batteryColor}>{battery}%</span>
       </div>
       <div class="battery-bar-wrap">
@@ -52,8 +52,8 @@
         </div>
       </div>
       <div class="setting-row last">
-        <span class="label">Tillstand</span>
-        <span class="value">{battery > 20 ? 'Normalt' : battery > 5 ? 'Lagt' : 'Kritiskt'}</span>
+        <span class="label">Tillstånd</span>
+        <span class="value">{battery > 20 ? 'Normalt' : battery > 5 ? 'Lågt' : 'Kritiskt'}</span>
       </div>
     </div>
   </div>
@@ -70,7 +70,7 @@
         <span class="value">NOS 4.2.1</span>
       </div>
       <div class="setting-row">
-        <span class="label">Operator</span>
+        <span class="label">Operatör</span>
         <span class="value">Telia SE</span>
       </div>
       <div class="setting-row">
