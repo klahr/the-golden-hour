@@ -104,7 +104,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'sara',
     conversationId: 'sara',
-    content: 'kräm på er båda 🥺 finns här om du behöver prata',
+    content: 'kram på er båda 🥺 finns här om du behöver prata',
     isHistory: true,
   },
   {
@@ -483,7 +483,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'tilde',
     conversationId: 'tilde',
-    content: 'tilde jag orkar inte. rektorn har bytt wifi-lösenordet IGEN o nu heter det "SlutaKlagaPåWifi2026"',
+    content: 'tilde jag orkar inte. rektorn har bytt wifi-lösenordet IGEN o nu heter det "SlutaKlagaPaWifi2026"',
     isOutgoing: true,
     isHistory: true,
   },
@@ -561,6 +561,15 @@ export const timelineEvents: TimelineEvent[] = [
     conversationId: 'tilde',
     content: 'nej kasper e en elev!! men han e besatt av samma grejjer som läraren. dom har typ hittat varandra. ibland stannar dom kvar efter lektionen o snackar om nåt som heter "reverse polish notation" som om det vore fotbolls-VM',
     isOutgoing: true,
+    isHistory: true,
+  },
+  {
+    id: 'hist-tilde-25b',
+    offsetMinutes: -2853,
+    type: 'sms',
+    contactId: 'tilde',
+    conversationId: 'tilde',
+    content: 'reverse polish notation?? 😂😂 låter som nåt man beställer på en sushibar i gdansk',
     isHistory: true,
   },
   {
@@ -1404,7 +1413,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'kasper',
     conversationId: 'kasper',
-    content: 'och det bästa?? 32gb vram räcker PRECIS för q4-kvantisering. som att korken passar flaskan perfekt',
+    content: 'och det bästa?? 32gb vram räcker PRECIS för q4-kvantisering. som Kalles kaviar på en macka',
     isHistory: true,
   },
   {
@@ -1551,7 +1560,7 @@ export const timelineEvents: TimelineEvent[] = [
     type: 'sms',
     contactId: 'mamma',
     conversationId: 'mamma',
-    content: 'Svara på telefonen!! Sjukhuset frågar var du är. De behöver förbereda dig innan operationen.',
+    content: 'Gumman snälla svara. Sjukhuset frågar var du är. De behöver förbereda dig innan operationen.',
   },
   {
     id: 'msg-007',
@@ -1861,6 +1870,21 @@ export function getConversationMessages(conversationId: string, unlockedIds: str
 }
 
 // Get the latest message per conversation for the list view
+// Story order: lighthearted first, then gradually more serious
+const conversationOrder: string[] = [
+  'mamma',
+  'vincent',
+  'sara',
+  'pappa',
+  'sjukhuset',
+  'olivia',
+  'kasper',
+  'felicia',
+  'tilde',
+  'mormor',
+  'victor',
+];
+
 export function getConversationPreviews(unlockedIds: string[]): { conversationId: string; lastMessage: TimelineEvent; unreadCount: number }[] {
   const convos = new Map<string, TimelineEvent[]>();
 
@@ -1879,5 +1903,9 @@ export function getConversationPreviews(unlockedIds: string[]): { conversationId
       lastMessage: messages[messages.length - 1],
       unreadCount: messages.length,
     }))
-    .sort((a, b) => b.lastMessage.offsetMinutes - a.lastMessage.offsetMinutes);
+    .sort((a, b) => {
+      const ai = conversationOrder.indexOf(a.conversationId);
+      const bi = conversationOrder.indexOf(b.conversationId);
+      return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+    });
 }

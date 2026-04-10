@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getState, markMessageRead } from '../../../lib/state/game-state.svelte';
+  import { getState, markMessageRead, markConversationRead } from '../../../lib/state/game-state.svelte';
   import { getConversationMessages, timelineEvents } from '../../../lib/data/messages';
   import { getContact } from '../../../lib/data/contacts';
   import { formatMessageDate, getMessageTimestamp } from '../../../lib/engine/clock.svelte';
@@ -24,6 +24,7 @@
         markMessageRead(e.id);
       }
     }
+    markConversationRead(conversationId);
   }
 
   $effect(() => {

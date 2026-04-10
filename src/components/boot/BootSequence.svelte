@@ -1,5 +1,6 @@
 <script lang="ts">
   import { vibrateShort } from '../../lib/engine/haptics';
+  import CrackedScreen from '../overlays/CrackedScreen.svelte';
 
   interface Props {
     oncomplete: () => void;
@@ -67,6 +68,7 @@
       <div class="glitch-overlay"></div>
     </div>
   {/if}
+  <CrackedScreen />
 </div>
 
 <style>

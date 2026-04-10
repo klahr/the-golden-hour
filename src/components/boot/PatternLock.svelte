@@ -1,5 +1,6 @@
 <script lang="ts">
   import { vibrateShort, vibrateError, vibrateSuccess } from '../../lib/engine/haptics';
+  import CrackedScreen from '../overlays/CrackedScreen.svelte';
 
   interface Props {
     onsolved: () => void;
@@ -218,6 +219,7 @@
     {/if}
     <button class="emergency-btn">Nödsamtal</button>
   </div>
+  <CrackedScreen />
 </div>
 
 <style>
