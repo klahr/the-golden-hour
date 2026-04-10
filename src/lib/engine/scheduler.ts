@@ -54,7 +54,7 @@ function fireEvent(event: TimelineEvent): void {
     try {
       const options: NotificationOptions & { renotify?: boolean } = {
         body: getNotificationBody(event),
-        icon: '/icons/icon-192.png',
+        icon: '/favicon.svg',
         tag: event.id,
         renotify: true,
       };

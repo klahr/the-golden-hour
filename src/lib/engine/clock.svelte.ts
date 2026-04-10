@@ -6,28 +6,12 @@ export function getElapsedMs(): number {
   return (Date.now() - state.startedAt) * speedMultiplier;
 }
 
-export function getElapsedMinutes(): number {
-  return getElapsedMs() / (60 * 1000);
-}
-
-export function getElapsedHours(): number {
-  return getElapsedMs() / (60 * 60 * 1000);
-}
-
-export function getRemainingMs(): number {
-  return Math.max(0, getGameDurationMs() - getElapsedMs());
-}
-
 export function getBatteryPercent(): number {
   const elapsed = getElapsedMs();
   const duration = getGameDurationMs();
   return Math.max(0, Math.round(30 - (elapsed / duration) * 30));
 }
 
-
-export function isGameTimeUp(): boolean {
-  return getElapsedMs() >= getGameDurationMs();
-}
 
 // Returns the simulated phone time, respecting speed multiplier
 export function getGameTime(): Date {
@@ -39,14 +23,6 @@ export function getGameTime(): Date {
 
 export function formatTime(): string {
   return getGameTime().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
-}
-
-export function formatDate(): string {
-  return getGameTime().toLocaleDateString('sv-SE', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  });
 }
 
 /** Convert an offsetMinutes (authored for a 60-min span) to real ms offset */
