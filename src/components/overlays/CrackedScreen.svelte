@@ -10,6 +10,7 @@
     pointer-events: none;
     background: url('/photos/cracks.png') center / cover no-repeat;
     mix-blend-mode: screen;
-    opacity: 0.7;
+    opacity: 0.5;
+    filter: contrast(3);
   }
 </style>
