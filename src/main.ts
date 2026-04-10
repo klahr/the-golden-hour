@@ -6,13 +6,5 @@ const app = mount(App, {
   target: document.getElementById('app')!,
 });
 
-// Register service worker for PWA
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      // SW registration failed, app still works
-    });
-  });
-}
 
 export default app;
