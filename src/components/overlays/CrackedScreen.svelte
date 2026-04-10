@@ -8,7 +8,7 @@
     height: 100%;
     z-index: 9999;
     pointer-events: none;
-    background: url('/photos/cracks.jpg') center / cover no-repeat;
+    background: url('/photos/cracks.png') center / cover no-repeat;
     mix-blend-mode: screen;
     opacity: 0.7;
   }
